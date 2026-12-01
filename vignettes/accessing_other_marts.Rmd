@@ -72,7 +72,7 @@ The Phytozome 12 BioMart was [retired](https://jgi.doe.gov/more-intuitive-phytoz
 
 Version 13 of Phytozome can be found at https://phytozome-next.jgi.doe.gov/ and if you wish to query that version the URL used to create the Mart object must reflect that.
 
-```{r, phytozome-13, echo = TRUE, eval = TRUE}
+```{r, phytozome-13, echo = TRUE, eval = FALSE}
 phytozome_v13 <- useMart(
   biomart = "phytozome_mart",
   dataset = "phytozome",
@@ -82,7 +82,7 @@ phytozome_v13 <- useMart(
 
 Once this is set up the usual `r BiocStyle::Biocpkg("biomaRt")` functions can be used to interrogate the database options and run queries.
 
-```{r, pytozome-2}
+```{r, pytozome-2, eval = FALSE}
 getBM(
   attributes = c("organism_name", "gene_name1"),
   filters = "gene_name_filter",
