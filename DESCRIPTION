@@ -59,4 +59,4 @@ Encoding: UTF-8
 LazyLoad: yes
 NeedsCompilation: no
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.0.9000
+Config/roxygen2/version: 8.1.1
