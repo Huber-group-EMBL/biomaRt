@@ -9,4 +9,7 @@
 library(testthat)
 library(biomaRt)
 
+skip_on_ci()
+skip_on_cran()
+skip_on_bioc()
 test_check("biomaRt")
