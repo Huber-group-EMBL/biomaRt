@@ -35,7 +35,7 @@ library(biomaRt)
 
 To demonstrate the use of the `r BiocStyle::Biocpkg("biomaRt")` package with non-Ensembl databases the next query is performed using the Wormbase ParaSite BioMart.  In this example, we use the `listMarts()` function to find the name of the available marts, given the URL of Wormbase.  We use this to connect to Wormbase BioMart using the `useMart()` function.^[Note that we use the `https` address and must provide the port as `443`.  Queries to WormBase will fail without these options.]
 
-```{r wormbase, echo=TRUE, eval=FALSE}
+```{r wormbase}
 listMarts(host = "https://parasite.wormbase.org")
 wormbase <- useMart(
   biomart = "parasite_mart",
@@ -45,7 +45,7 @@ wormbase <- useMart(
 
 We can then use functions described earlier in this vignette to find and select the gene dataset, and print the first 6 available attributes and filters.  Then we use a list of gene names as filter and retrieve associated transcript IDs and the transcript biotype.
 
-```{r wormbase-2, echo=TRUE, eval=FALSE}
+```{r wormbase-2}
 listDatasets(wormbase)
 wormbase <- useDataset(mart = wormbase, dataset = "wbps_gene")
 head(listFilters(wormbase))
@@ -72,7 +72,7 @@ The Phytozome 12 BioMart was [retired](https://jgi.doe.gov/more-intuitive-phytoz
 
 Version 13 of Phytozome can be found at https://phytozome-next.jgi.doe.gov/ and if you wish to query that version the URL used to create the Mart object must reflect that.
 
-```{r, phytozome-13, echo = TRUE, eval = FALSE}
+```{r, phytozome-13}
 phytozome_v13 <- useMart(
   biomart = "phytozome_mart",
   dataset = "phytozome",
@@ -82,7 +82,7 @@ phytozome_v13 <- useMart(
 
 Once this is set up the usual `r BiocStyle::Biocpkg("biomaRt")` functions can be used to interrogate the database options and run queries.
 
-```{r, pytozome-2, eval = FALSE}
+```{r, pytozome-2}
 getBM(
   attributes = c("organism_name", "gene_name1"),
   filters = "gene_name_filter",
@@ -92,7 +92,7 @@ getBM(
 ```
 
 # Session Info
-```{r sessionInfo}
+```{r sessionInfo, eval = TRUE}
 sessionInfo()
 warnings()
 ```

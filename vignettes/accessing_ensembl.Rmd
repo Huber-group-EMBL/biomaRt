@@ -42,12 +42,15 @@ options(width = 100)
 
 Accessing the data available in Ensembl is by far most frequent use of the `r BiocStyle::Biocpkg("biomaRt")` package.  With that in mind `r BiocStyle::Biocpkg("biomaRt")` provides a number of functions that are tailored to work specifically with the BioMart instances provided by Ensembl.  This vignette details this Ensembl specific functionality and provides a number of example usecases that can be used as the basis for specifying your own queries.
 
+```{r, eval = TRUE}
+library(biomaRt)
+```
+
 # Selecting an Ensembl BioMart database and dataset
 
 Every analysis with `r BiocStyle::Biocpkg("biomaRt")` starts with selecting a BioMart database to use.  The commands below will connect us to Ensembl's most recent version of the Human Genes BioMart.
 
 ```{r useEnsembl}
-library(biomaRt)
 ensembl <- useEnsembl(
   biomart = "genes",
   dataset = "hsapiens_gene_ensembl",
@@ -88,19 +91,19 @@ head(datasets)
 
 The `listDatasets()` function will return every available option, however this can be unwieldy when the list of results is long, involving much scrolling to find the entry you are interested in.  `r BiocStyle::Biocpkg("biomaRt")` also provides the functions `searchDatasets()` which will try to find any entries matching a specific term or pattern.  For example, if we want to find the details of any datasets in our `ensembl` mart that contain the term '*hsapiens*' we could do the following:
 
-```{r searchDatasets, echo = TRUE, eval = TRUE}
+```{r searchDatasets}
 searchDatasets(mart = ensembl, pattern = "hsapiens")
 ```
 
 To use a dataset we can update our `Mart` object using the function `useDataset()`.  In the example below we choose to use the *hsapiens* dataset.
 
-```{r ensembl3, eval=TRUE}
+```{r ensembl3}
 ensembl <- useDataset(dataset = "hsapiens_gene_ensembl", mart = ensembl)
 ```
 
 As mentioned previously, if the dataset one wants to use is known in advance i.e. you've gone through this process before, we can select a both the database and dataset in one step:
 
-```{r ensembl4, eval = TRUE}
+```{r ensembl4}
 ensembl <- useEnsembl(biomart = "genes", dataset = "hsapiens_gene_ensembl")
 ```
 
@@ -110,7 +113,7 @@ It is possible to query archived versions of Ensembl through `r BiocStyle::Biocp
 
 `r BiocStyle::Biocpkg("biomaRt")` provides the function `listEnsemblArchives()` to view the available Ensembl archives.  This function takes no arguments, and produces a table containing the name and version number of the available archives, the date they were first released, and the URL where they can be accessed.
 
-```{r archiveMarts, echo = TRUE, eval = TRUE}
+```{r archiveMarts, eval = TRUE}
 listEnsemblArchives(fetch = FALSE)
 ```
 
@@ -121,7 +124,7 @@ Alternatively, one can use the <https://www.ensembl.org> website to find an arch
 Whichever method you use to find the URL of the archive you wish to query, copy the url and use that in the `host` argument as shown below to connect to the specified BioMart database.  The example below shows how to query Ensembl 110.
 
 
-```{r archiveMarts3, echo = TRUE, eval = FALSE}
+```{r archiveMarts3}
 listEnsembl(version = 110)
 ensembl_110 <- useEnsembl(
   biomart = "genes",
@@ -191,7 +194,7 @@ Now that we selected a BioMart database and dataset, and know about attributes, 
 The u133plus2 platform will be the filter for this query and as values for this filter we use our list of Affymetrix identifiers.  As output (attributes) for the query we want to retrieve the EntrezGene and u133plus2 identifiers so we get a mapping of these two identifiers as a result.  The exact names that we will have to use to specify the attributes and filters can be retrieved with the `listAttributes()` and `listFilters()` function respectively.  Let's now run the query:
 
 
-```{r getBM1, echo=TRUE, eval=TRUE}
+```{r getBM1}
 affyids <- c("202763_at", "209310_s_at", "207500_at")
 getBM(
   attributes = c("affy_hg_u133_plus_2", "entrezgene_id"),
@@ -205,13 +208,13 @@ getBM(
 
 The functions `listAttributes()` and `listFilters()` will return every available option for their respective types, which can produce a very long output where it is hard to find the value you are interested in.  `r BiocStyle::Biocpkg("biomaRt")` also provides the functions `searchAttributes()` and `searchFilters()` which will try to find any entries matching a specific term or pattern, in a similar fashion to `searchDatasets()` seen previously.  You can use these functions to find available attributes and filters that you may be interested in.  The example below returns the details for all attributes that contain the pattern '*hgnc*'.
 
-```{r searchAttributes, echo = TRUE, eval = TRUE}
+```{r searchAttributes}
 searchAttributes(mart = ensembl, pattern = "hgnc")
 ```
 
 For advanced use, note that the *pattern* argument takes a regular expression.  This means you can create more complex queries if required.  Imagine, for example, that we have the string *ENST00000577249.1*, which we know is an Ensembl ID of some kind, but we aren't sure what the appropriate filter term is.  The example shown next uses a pattern that will find all filters that contain the terms '*ensembl*' and '*id*'.  This allows us to reduced the list of filters to only those that might be appropriate for our example.
 
-```{r searchFilters, echo = TRUE, eval = TRUE}
+```{r searchFilters}
 searchFilters(mart = ensembl, pattern = "ensembl.*id")
 ```
 
@@ -227,13 +230,13 @@ knitr::include_graphics("filtervalues.png")
 
 You can list this in an R session with the function `listFilterOptions()`, passing it a `Mart` object and the name of the filter.  For example, to list the possible chromosome names you could run the following:
 
-```{r chromosomeNames, results = FALSE}
+```{r chromosomeNames}
 listFilterOptions(mart = ensembl, filter = "chromosome_name")
 ```
 
 It is also possible to search the list of available values via `searchFilterOptions()`.  In the two examples below, the first returns all chromosome names starting with "*GL*", while the second will find any phenotype descriptions that contain the string "*Crohn*".
 
-```{r listFilterOptions, results = TRUE}
+```{r listFilterOptions}
 searchFilterOptions(mart = ensembl, filter = "chromosome_name", pattern = "^GL")
 searchFilterOptions(
   mart = ensembl,
@@ -353,7 +356,7 @@ In the sections below a variety of example queries are described.  Every example
 
 We have a list of Affymetrix hgu133plus2 identifiers and we would like to retrieve the HUGO gene symbols, chromosome names, start and end positions and the bands of the corresponding genes.  The `listAttributes()` and the `listFilters()` functions give us an overview of the available attributes and filters and we look in those lists to find the corresponding attribute and filter names we need.  For this query we'll need the following attributes: hgnc_symbol, chromsome_name, start_position, end_position, band and affy_hg_u133_plus_2 (as we want these in the output to provide a mapping with our original Affymetrix input identifiers.  There is one filter in this query which is the affy_hg_u133_plus_2 filter as we use a list of Affymetrix identifiers as input.  Putting this all together in the `getBM()` and performing the query gives:
 
-```{r task1, echo=TRUE,eval=TRUE}
+```{r task1}
 affyids <- c("202763_at", "209310_s_at", "207500_at")
 getBM(
   attributes = c(
@@ -376,7 +379,7 @@ getBM(
 In this task we start out with a list of EntrezGene identiers and we want to retrieve GO identifiers related to biological processes that are associated with these entrezgene identifiers.  Again we look at the output of `listAttributes()` and `listFilters()`  to find the filter and attributes we need.  Then we construct the following query:
 
 
-```{r task2, echo=TRUE,eval=TRUE}
+```{r task2}
 entrez <- c("673", "837")
 goids <- getBM(
   attributes = c("entrezgene_id", "go_id"),
@@ -391,7 +394,7 @@ head(goids)
 
 The GO terms we are interested in are: **GO:0051330**, **GO:0000080**, **GO:0000114**, **GO:0000082**.  The key to performing this query is to understand that the `getBM()` function enables you to use more than one filter at the same time.  In order to do this, the filter argument should be a vector with the filter names.  The values should be a list, where the first element of the list corresponds to the first filter and the second list element to the second filter and so on.  The elements of this list are vectors containing the possible values for the corresponding filters.
 
-```{r task3, echo=TRUE,eval=TRUE}
+```{r task3}
 go <- c("GO:0051330", "GO:0000080", "GO:0000114", "GO:0000082")
 chrom <- c(17, 20, "Y")
 getBM(
@@ -407,7 +410,7 @@ getBM(
 
 In this example we want to annotate the following two RefSeq identifiers: **NM_005359** and **NM_000546** with INTERPRO protein domain identifiers and a description of the protein domains.
 
-```{r task4, echo=TRUE,eval=TRUE}
+```{r task4}
 refseqids <- c("NM_005359", "NM_000546")
 ipro <- getBM(
   attributes = c("refseq_mrna", "interpro", "interpro_description"),
@@ -422,7 +425,7 @@ ipro
 
 In this example we will again use multiple filters: *chromosome_name*, *start*, and *end* as we filter on these three conditions. Note that when a chromosome name, a start position and an end position are jointly used as filters, the BioMart webservice interprets this as return everything from the given chromosome between the given start and end positions.
 
-```{r task5, eval = TRUE}
+```{r task5}
 getBM(
   attributes = c("affy_hg_u133_plus_2", "ensembl_gene_id"),
   filters = c("chromosome_name", "start", "end"),
@@ -436,7 +439,7 @@ getBM(
 
 The GO identifier for MAP kinase activity is **GO:0004707**.  In our query we will use *go_id* as our filter, and *entrezgene_id* and *hgnc_symbol* as attributes.  Here's the query:
 
-```{r task6, echo=TRUE, eval = TRUE}
+```{r task6}
 getBM(
   attributes = c("entrezgene_id", "hgnc_symbol"),
   filters = "go",
@@ -472,7 +475,7 @@ The type of sequence returned can be specified by the *seqType* argument which t
 This task requires us to retrieve 100bp upstream promoter sequences from a set of EntrezGene identifiers.  The *type* argument in `getSequence()` can be thought of as the filter in this query and uses the same input names given by `listFilters()`. In our query we use `entrezgene_id` for the type argument.  Next we have to specify which type of sequences we want to retrieve, here we are interested in the sequences of the promoter region, starting right next to the coding start of the gene.  Setting the *seqType* to `coding_gene_flank` will give us what we need.  The *upstream* argument is used to specify how many bp of upstream sequence we want to retrieve, here we'll retrieve a rather short sequence of 100bp.  Putting this all together in `getSequence()` gives:
 
 
-```{r task7, eval=TRUE}
+```{r task7}
 entrez <- c("673", "7157", "837")
 getSequence(
   id = entrez,
@@ -490,7 +493,7 @@ One further thing to note is that, although we are searching for genes based on 
 
 As described in the previous task `getSequence()` can also use chromosomal coordinates to retrieve sequences of all genes that lie in the given region. We also have to specify which type of identifier we want to retrieve together with the sequences. Here we choose the NCBI Gene ID^[These were historically called "Entrezgene IDs", hence the name given to the `type` argument.]
 
-```{r task8, echo=TRUE,eval=TRUE}
+```{r task8}
 utr5 <- getSequence(
   chromosome = 3,
   start = 185514033,
@@ -509,7 +512,7 @@ In this task the type argument specifies which type of identifiers we are using.
 To get an overview of other valid identifier types we refer to the `listFilters()` function.
 
 
-```{r task9, echo=TRUE, eval=TRUE}
+```{r task9}
 protein <- getSequence(
   id = c(27112, 653067),
   type = "entrezgene_id",
@@ -522,7 +525,7 @@ protein
 ##  Retrieve known SNPs located on the human chromosome 8 between positions 148350 and 148400
 
 For this example we'll first have to connect to a different BioMart database, namely snp.
-```{r task10, echo=TRUE, eval=TRUE}
+```{r task10}
 snpmart <- useEnsembl(biomart = "snp", dataset = "hsapiens_snp")
 ```
 
@@ -599,7 +602,7 @@ If you are using `r BiocStyle::Biocpkg("biomaRt")` directly make sure you are us
 If you are unable to modify the `r BiocStyle::Biocpkg("biomaRt")` code (for example if you are using another package that calls `r BiocStyle::Biocpkg("biomaRt")` as part of one if its functions) it's still possible to modify the connection settings for your R session. Below are some reported error messages and code that has been known to resolve them.  You will need to execute this code only once in an R session.  The settings will then be saved to the `r BiocStyle::Biocpkg("biomaRt")` cache and will be used from then on when you try to connect to the Ensembl BioMart.
 
 # Session Info
-```{r sessionInfo}
+```{r sessionInfo, eval = TRUE}
 sessionInfo()
 ```
 
