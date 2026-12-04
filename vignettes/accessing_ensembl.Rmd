@@ -32,7 +32,7 @@ pre code {
 ```{r setup, echo = FALSE}
 knitr::opts_chunk$set(
   cache = FALSE,
-  eval = TRUE,
+  eval = FALSE,
   out.width = "100%"
 )
 options(width = 100)
@@ -48,7 +48,11 @@ Every analysis with `r BiocStyle::Biocpkg("biomaRt")` starts with selecting a Bi
 
 ```{r useEnsembl}
 library(biomaRt)
-ensembl <- useEnsembl(biomart = "genes", dataset = "hsapiens_gene_ensembl")
+ensembl <- useEnsembl(
+  biomart = "genes",
+  dataset = "hsapiens_gene_ensembl",
+  version = 112
+)
 ```
 
 If this your first time using `r BiocStyle::Biocpkg("biomaRt")` , you might wonder how to find the two arguments we supplied to the `useEnsembl()` command.  This is a two step process, but once you know the setting you need you can use the version shown above as a single command.  These initial steps are outlined below.

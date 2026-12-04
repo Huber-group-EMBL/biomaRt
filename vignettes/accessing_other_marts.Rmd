@@ -15,7 +15,7 @@ editor_options:
 ---
 
 ```{r setup, echo = FALSE}
-knitr::opts_chunk$set(cache = FALSE, eval = TRUE)
+knitr::opts_chunk$set(cache = FALSE, eval = FALSE)
 options(width = 100)
 ```
 
