@@ -5,6 +5,7 @@ on:
     branches: [devel]
   pull_request:
     branches: [devel]
+  workflow_dispatch:
 
 name: R-CMD-check.yaml
 
