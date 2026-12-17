@@ -506,18 +506,43 @@ listFilterValues <- function(mart, filter) {
 
 .biomaRt_transient_status <- c(429L, 500L, 502L, 503L, 504L, 509L)
 
+## Longest Retry-After (in seconds) biomaRt will wait for. Rate limits can ask
+## for much longer (Ensembl REST quotas reset hourly); rather than block the
+## session silently, fail and tell the user how long the server asked for.
+.biomaRt_max_retry_after <- 60
+
+.biomaRt_retry_after <- function(resp) {
+  suppressWarnings(httr2::resp_retry_after(resp))
+}
+
 ## Retry rate limiting (429, and 509, which Ensembl has used for the same
 ## purpose) and transient server errors (500, 502, 503, 504) up to 5 attempts
 ## in total. httr2 waits for the server's Retry-After header
 ## when there is one, and otherwise backs off exponentially with jitter
-## (a random wait between 1 and 2^i seconds, capped at 60).
-#' @importFrom httr2 req_retry resp_status
+## (a random wait between 1 and 2^i seconds, capped at 60). A Retry-After
+## longer than .biomaRt_max_retry_after is not retried.
+#' @importFrom httr2 req_error req_retry resp_status
 .req_retry_transient <- function(req) {
-  req_retry(
-    req,
-    max_tries = 5,
-    is_transient = \(resp) resp_status(resp) %in% .biomaRt_transient_status
-  )
+  req |>
+    req_retry(
+      max_tries = 5,
+      is_transient = \(resp) {
+        after <- .biomaRt_retry_after(resp)
+        resp_status(resp) %in% .biomaRt_transient_status &&
+          (is.na(after) || after <= .biomaRt_max_retry_after)
+      }
+    ) |>
+    req_error(body = \(resp) {
+      after <- .biomaRt_retry_after(resp)
+      if (!is.na(after) && after > .biomaRt_max_retry_after) {
+        wait <- if (after < 120) {
+          sprintf("%.0f seconds", after)
+        } else {
+          sprintf("%.0f minutes", after / 60)
+        }
+        sprintf("The server asked biomaRt to wait %s before trying again.", wait)
+      }
+    })
 }
 
 .biomaRt_user_agent <- function() {

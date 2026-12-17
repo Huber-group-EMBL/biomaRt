@@ -41,3 +41,33 @@ test_that("metadata requests retry 429 and transient 5xx errors", {
   )
   expect_retry_policy(req())
 })
+
+test_that("a long Retry-After is not waited for", {
+  host <- "https://www.ensembl.org:443/biomart/martservice?redirect=no"
+  req <- capture_request(host)
+  .submitQueryXML(host, "<Query/>", http_config = list())
+  transient <- req()$policies$retry_is_transient
+  rate_limited <- \(after) {
+    httr2::response(status_code = 429L, headers = list(`Retry-After` = after))
+  }
+  expect_true(transient(rate_limited("40.0")))
+  expect_true(transient(rate_limited("60")))
+  expect_false(transient(rate_limited("900")))
+})
+
+test_that("the error says how long the server asked to wait", {
+  host <- "https://www.ensembl.org:443/biomart/martservice?redirect=no"
+  httr2::local_mocked_responses(
+    \(req) {
+      httr2::response(
+        status_code = 429L,
+        url = host,
+        headers = list(`Retry-After` = "900")
+      )
+    }
+  )
+  expect_error(
+    .submitQueryXML(host, "<Query/>", http_config = list()),
+    "wait 15 minutes"
+  )
+})
