@@ -504,10 +504,11 @@ listFilterValues <- function(mart, filter) {
   )
 }
 
-.biomaRt_transient_status <- c(429L, 500L, 502L, 503L, 504L)
+.biomaRt_transient_status <- c(429L, 500L, 502L, 503L, 504L, 509L)
 
-## Retry rate limiting (429) and transient server errors (500, 502, 503, 504)
-## up to 5 attempts in total. httr2 waits for the server's Retry-After header
+## Retry rate limiting (429, and 509, which Ensembl has used for the same
+## purpose) and transient server errors (500, 502, 503, 504) up to 5 attempts
+## in total. httr2 waits for the server's Retry-After header
 ## when there is one, and otherwise backs off exponentially with jitter
 ## (a random wait between 1 and 2^i seconds, capped at 60).
 #' @importFrom httr2 req_retry resp_status
