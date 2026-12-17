@@ -233,7 +233,8 @@
     ) |>
     req_body_form(query = query) |>
     req_timeout(max(getOption("timeout", default = 300), 300)) |>
-    req_options(!!!http_config)
+    req_options(!!!http_config) |>
+    .req_retry_transient()
 
   res <- httr2::req_perform(req)
 
@@ -500,6 +501,21 @@ listFilterValues <- function(mart, filter) {
   .Defunct(
     new = "listFilterOptions",
     msg = "This function has been renamed listFilterOptions()"
+  )
+}
+
+.biomaRt_transient_status <- c(429L, 500L, 502L, 503L, 504L)
+
+## Retry rate limiting (429) and transient server errors (500, 502, 503, 504)
+## up to 5 attempts in total. httr2 waits for the server's Retry-After header
+## when there is one, and otherwise backs off exponentially with jitter
+## (a random wait between 1 and 2^i seconds, capped at 60).
+#' @importFrom httr2 req_retry resp_status
+.req_retry_transient <- function(req) {
+  req_retry(
+    req,
+    max_tries = 5,
+    is_transient = \(resp) resp_status(resp) %in% .biomaRt_transient_status
   )
 }
 
