@@ -61,7 +61,8 @@ bmRequest <- function(
       .biomaRt_user_agent()
     ) |>
     req_timeout(getOption("timeout", default = 60)) |>
-    req_options(!!!http_config)
+    req_options(!!!http_config) |>
+    .req_retry_transient()
 
   result <- req_perform(request)
 

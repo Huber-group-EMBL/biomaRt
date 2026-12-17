@@ -9,7 +9,8 @@ createNameToAliasMap <- function() {
     httr2::req_user_agent(
       .biomaRt_user_agent()
     ) |>
-    httr2::req_headers("Accept" = "application/json")
+    httr2::req_headers("Accept" = "application/json") |>
+    .req_retry_transient()
   json <- httr2::req_perform(req) |>
     httr2::resp_body_json()
 
@@ -38,7 +39,8 @@ pickReferenceStrain <- function(genomes_to_choose_from) {
     httr2::req_user_agent(
       .biomaRt_user_agent()
     ) |>
-    httr2::req_headers("Accept" = "application/json")
+    httr2::req_headers("Accept" = "application/json") |>
+    .req_retry_transient()
   json <- req_perform(req) |>
     resp_body_json()
 
@@ -129,7 +131,8 @@ getCurrentEnsemblRelease <- function(useCache = TRUE) {
     httr2::req_user_agent(
       .biomaRt_user_agent()
     ) |>
-    httr2::req_headers("Accept" = "application/json")
+    httr2::req_headers("Accept" = "application/json") |>
+    .req_retry_transient()
 
   version <- req |>
     httr2::req_perform() |>
