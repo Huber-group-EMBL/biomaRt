@@ -17,10 +17,10 @@ expect_retry_policy <- function(req) {
     req$policies$retry_is_transient(httr2::response(status_code = status))
   }
   expect_identical(req$policies$retry_max_tries, 5)
-  for (status in c(429L, 500L, 502L, 503L, 504L)) {
+  for (status in c(429L, 500L, 502L, 503L, 504L, 509L)) {
     expect_true(transient(status), label = paste("retry on", status))
   }
-  for (status in c(400L, 404L, 501L, 509L)) {
+  for (status in c(400L, 404L, 501L)) {
     expect_false(transient(status), label = paste("no retry on", status))
   }
 }
