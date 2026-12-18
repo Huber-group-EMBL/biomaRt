@@ -1,5 +1,57 @@
 # Changelog
 
+## CHANGES IN biomaRt VERSION 2.72.0
+
+### MINOR IMPROVEMENTS
+
+- Requests to BioMart and the Ensembl REST API are now retried up to 5
+  times on rate limiting or transient server errors. Server-requested
+  waits over 60 seconds produce an error instead.
+
+## CHANGES IN biomaRt VERSION 2.70.0
+
+### NEW FEATURES
+
+- More functions have gained a `useCache` argument, which defaults to
+  `TRUE`, to reduce the load on the upstream server.
+
+### BREAKING CHANGES
+
+- The deprecated Ensembl mirrors (“asia” and “useast”) have been
+  removed.
+
+- This package now defaults to <https://jun2026.archive.ensembl.org>
+  where it was previously defaulting to <https://www.ensembl.org/>. The
+  June 2026 (Ensembl 116) release is the last release to include the
+  Biomart utility.
+
+- Modification of SSL settings via
+  [`setEnsemblSSL()`](https://huber-group-embl.github.io/biomaRt/reference/setEnsemblSSL.md)
+  is now deprecated and will be removed in the next biomaRt release.
+  Please get in touch if your workflow depends on this feature.
+
+### MINOR IMPROVEMENTS
+
+- Unnecessary call to
+  [`listEnsemblArchives()`](https://huber-group-embl.github.io/biomaRt/reference/listEnsemblArchives.md)
+  in `getBM(useCache = FALSE)` has been removed.
+
+- A complete static dataset of previous Ensembl releases is now shipped
+  with this package. This solves an issue where the upstream Ensembl
+  website stopped listing all releases on their page. The dataset is
+  directly accessible to users via `data("ensembl_releases")`. It is
+  also possible to get the list of Ensembl archives without an internet
+  connection via `listEnsemblArchives(fetch = FALSE)`.
+
+### INTERNAL CHANGES
+
+- Vignettes now run again on continuous integration to ensure they stay
+  up to date.
+
+- Unused internal functions have been removed.
+
+- Code duplication across functions have been reduced.
+
 ## CHANGES IN biomaRt VERSION 2.68.0
 
 ### BREAKING CHANGES

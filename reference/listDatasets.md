@@ -5,7 +5,7 @@ Lists or search the datasets available in the selected BioMart database
 ## Usage
 
 ``` r
-listDatasets(mart, verbose = FALSE)
+listDatasets(mart, verbose = FALSE, useCache = TRUE)
 
 searchDatasets(mart, pattern = ".*")
 ```
@@ -20,6 +20,12 @@ searchDatasets(mart, pattern = ".*")
 
   Give detailed output of what the method is doing, for debugging
   purposes
+
+- useCache:
+
+  If `useCache = TRUE` (the default) biomaRt will try to store
+  successful query results on disk, and will load these if a query is
+  run again, rather than contacting the upstream server.
 
 - pattern:
 

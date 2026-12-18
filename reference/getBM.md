@@ -82,10 +82,9 @@ getBM(
 
 - useCache:
 
-  Boolean indicating whether the results cache should be used. Setting
-  to `FALSE` will disable reading and writing of the cache. This
-  argument is likely to disappear after the cache functionality has been
-  tested more thoroughly.
+  If `useCache = TRUE` (the default) biomaRt will try to store
+  successful query results on disk, and will load these if a query is
+  run again, rather than contacting the upstream server.
 
 ## Value
 

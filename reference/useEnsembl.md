@@ -62,10 +62,7 @@ useEnsemblGenomes(biomart, dataset, host = NULL)
 
 - mirror:
 
-  Specify an Ensembl mirror to connect to. The valid options here are
-  'www', 'useast', 'asia'. If no mirror is specified the primary site at
-  www.ensembl.org will be used. Mirrors are not available for the
-  Ensembl Genomes databases.
+  Deprecated. A warning will be emitted if used.
 
 - verbose:
 
@@ -80,16 +77,6 @@ An object of class `Mart`, which can be used in functions such as
 [`getGene()`](https://huber-group-embl.github.io/biomaRt/reference/getGene.md),
 etc. to retrieve data from the selected BioMart database.
 
-## Details
-
-The `mirror` argument can be considered as a "preferred choice" when
-connecting to Ensembl. If the argument is provided then connectivity to
-that mirror will be tested. If it responds positively then the requested
-mirror will be used. If the response is a failure each of the remaining
-mirrors will be selected at random and tested until a working server is
-found. Once identified that Ensembl server will be associated with the
-returned `Mart` object and will be used for all queries.
-
 ## Author
 
 Steffen Durinck & Mike Smith
@@ -99,9 +86,6 @@ Steffen Durinck & Mike Smith
 ``` r
 if (FALSE) { # interactive()
 mart <- useEnsembl("ENSEMBL_MART_ENSEMBL")
-
-## using the US East mirror
-us_mart <- useEnsembl(biomart = "ENSEMBL_MART_ENSEMBL", mirror = "useast")
 
 ## using the Arabidopsis thaliana genes dataset in Ensembl Plants
 plants_mart <- useEnsemblGenomes(

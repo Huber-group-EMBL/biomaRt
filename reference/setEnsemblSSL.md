@@ -17,7 +17,7 @@ setEnsemblSSL(settings)
 - settings:
 
   A named list. Each entry should be a valid curl option, as found in
-  [`curl::curl_options()`](https://jeroen.r-universe.dev/curl/reference/curl_options.html).
+  [`curl::curl_options()`](https://rdrr.io/pkg/curl/man/curl_options.html).
 
 ## Author
 

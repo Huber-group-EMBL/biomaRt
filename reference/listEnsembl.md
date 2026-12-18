@@ -40,9 +40,7 @@ listEnsemblGenomes(includeHosts = FALSE, host = NULL)
 
 - mirror:
 
-  Specify an Ensembl mirror to connect to. The valid options here are
-  'www', 'useast', 'asia'. If no mirror is specified the primary site at
-  www.ensembl.org will be used.
+  Deprecated. A warning will be emitted if used.
 
 - verbose:
 

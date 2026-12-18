@@ -3,9 +3,9 @@
 ## Introduction
 
 Accessing the data available in Ensembl is by far most frequent use of
-the *[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* package.
+the *[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* package.
 With that in mind
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* provides a
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* provides a
 number of functions that are tailored to work specifically with the
 BioMart instances provided by Ensembl. This vignette details this
 Ensembl specific functionality and provides a number of example usecases
@@ -14,7 +14,7 @@ that can be used as the basis for specifying your own queries.
 ## Selecting an Ensembl BioMart database and dataset
 
 Every analysis with
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* starts with
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* starts with
 selecting a BioMart database to use. The commands below will connect us
 to Ensembl’s most recent version of the Human Genes BioMart.
 
@@ -25,7 +25,7 @@ ensembl <- useEnsembl(biomart = "genes", dataset = "hsapiens_gene_ensembl")
 ```
 
 If this your first time using
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* , you might
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* , you might
 wonder how to find the two arguments we supplied to the
 [`useEnsembl()`](https://huber-group-embl.github.io/biomaRt/reference/useEnsembl.md)
 command. This is a two step process, but once you know the setting you
@@ -110,7 +110,7 @@ The
 function will return every available option, however this can be
 unwieldy when the list of results is long, involving much scrolling to
 find the entry you are interested in.
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* also
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* also
 provides the functions
 [`searchDatasets()`](https://huber-group-embl.github.io/biomaRt/reference/listDatasets.md)
 which will try to find any entries matching a specific term or pattern.
@@ -123,7 +123,8 @@ following:
 searchDatasets(mart = ensembl, pattern = "hsapiens")
 ```
 
-    ## No matching datasets found
+    ##                  dataset              description    version
+    ## 80 hsapiens_gene_ensembl Human genes (GRCh38.p14) GRCh38.p14
 
 To use a dataset we can update our `Mart` object using the function
 [`useDataset()`](https://huber-group-embl.github.io/biomaRt/reference/useDataset.md).
@@ -134,9 +135,6 @@ In the example below we choose to use the *hsapiens* dataset.
 ensembl <- useDataset(dataset = "hsapiens_gene_ensembl", mart = ensembl)
 ```
 
-    ## Error in `checkDataset()`:
-    ## ! The given dataset: hsapiens_gene_ensembl, is not valid.  Correct dataset names can be obtained with the listDatasets() function.
-
 As mentioned previously, if the dataset one wants to use is known in
 advance i.e. you’ve gone through this process before, we can select a
 both the database and dataset in one step:
@@ -146,37 +144,13 @@ both the database and dataset in one step:
 ensembl <- useEnsembl(biomart = "genes", dataset = "hsapiens_gene_ensembl")
 ```
 
-### Ensembl mirror sites
-
-To improve performance Ensembl provides several mirrors of their site
-distributed around the globe. When you use the default settings for
-[`useEnsembl()`](https://huber-group-embl.github.io/biomaRt/reference/useEnsembl.md)
-your queries will be directed to your closest mirror geographically. In
-theory this should give you the best performance, however this is not
-always the case in practice. For example, if the nearest mirror is
-experiencing many queries from other users it may perform poorly for
-you. You can use the `mirror` argument to
-[`useEnsembl()`](https://huber-group-embl.github.io/biomaRt/reference/useEnsembl.md)
-to explicitly request a specific mirror.
-
-``` r
-
-ensembl <- useEnsembl(
-  biomart = "ensembl",
-  dataset = "hsapiens_gene_ensembl",
-  mirror = "useast"
-)
-```
-
-Values for the mirror argument are: `useast`, `asia`, and `www`.
-
 ### Using archived versions of Ensembl
 
 It is possible to query archived versions of Ensembl through
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)*, so you can
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)*, so you can
 maintain consistent annotation throughout the duration of a project.
 
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* provides the
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* provides the
 function
 [`listEnsemblArchives()`](https://huber-group-embl.github.io/biomaRt/reference/listEnsemblArchives.md)
 to view the available Ensembl archives. This function takes no
@@ -186,46 +160,45 @@ URL where they can be accessed.
 
 ``` r
 
-listEnsemblArchives()
+listEnsemblArchives(fetch = FALSE)
 ```
 
-    ##              name     date                                 url version current_release
-    ## 1  Ensembl GRCh37 Feb 2014          https://grch37.ensembl.org  GRCh37                
-    ## 2     Ensembl 116 Jun 2026 https://jun2026.archive.ensembl.org     116               *
-    ## 3     Ensembl 115 Sep 2025 https://sep2025.archive.ensembl.org     115                
-    ## 4     Ensembl 114 May 2025 https://may2025.archive.ensembl.org     114                
-    ## 5     Ensembl 113 Oct 2024 https://oct2024.archive.ensembl.org     113                
-    ## 6     Ensembl 112 May 2024 https://may2024.archive.ensembl.org     112                
-    ## 7     Ensembl 111 Jan 2024 https://jan2024.archive.ensembl.org     111                
-    ## 8     Ensembl 110 Jul 2023 https://jul2023.archive.ensembl.org     110                
-    ## 9     Ensembl 109 Feb 2023 https://feb2023.archive.ensembl.org     109                
-    ## 10    Ensembl 108 Oct 2022 https://oct2022.archive.ensembl.org     108                
-    ## 11    Ensembl 107 Jul 2022 https://jul2022.archive.ensembl.org     107                
-    ## 12    Ensembl 106 Apr 2022 https://apr2022.archive.ensembl.org     106                
-    ## 13    Ensembl 105 Dec 2021 https://dec2021.archive.ensembl.org     105                
-    ## 30    Ensembl 104 May 2021 https://may2021.archive.ensembl.org     104                
-    ## 31    Ensembl 103 Feb 2021 https://feb2021.archive.ensembl.org     103                
-    ## 32    Ensembl 102 Nov 2020 https://nov2020.archive.ensembl.org     102                
-    ## 33    Ensembl 101 Aug 2020 https://aug2020.archive.ensembl.org     101                
-    ## 34    Ensembl 100 Apr 2020 https://apr2020.archive.ensembl.org     100                
-    ## 35     Ensembl 99 Jan 2020 https://jan2020.archive.ensembl.org      99                
-    ## 36     Ensembl 98 Sep 2019 https://sep2019.archive.ensembl.org      98                
-    ## 37     Ensembl 97 Jul 2019 https://jul2019.archive.ensembl.org      97                
-    ## 38     Ensembl 96 Apr 2019 https://apr2019.archive.ensembl.org      96                
-    ## 39     Ensembl 95 Jan 2019 https://jan2019.archive.ensembl.org      95                
-    ## 40     Ensembl 94 Oct 2018 https://oct2018.archive.ensembl.org      94                
-    ## 41     Ensembl 93 Jul 2018 https://jul2018.archive.ensembl.org      93                
-    ## 42     Ensembl 92 Apr 2018 https://apr2018.archive.ensembl.org      92                
-    ## 43     Ensembl 91 Dec 2017 https://dec2017.archive.ensembl.org      91                
-    ## 44     Ensembl 90 Aug 2017 https://aug2017.archive.ensembl.org      90                
-    ## 45     Ensembl 89 May 2017 https://may2017.archive.ensembl.org      89                
-    ## 46     Ensembl 88 Mar 2017 https://mar2017.archive.ensembl.org      88                
-    ## 47     Ensembl 87 Dec 2016 https://dec2016.archive.ensembl.org      87                
-    ## 48     Ensembl 86 Oct 2016 https://oct2016.archive.ensembl.org      86                
-    ## 14     Ensembl 80 May 2015 https://may2015.archive.ensembl.org      80                
-    ## 15     Ensembl 77 Oct 2014 https://oct2014.archive.ensembl.org      77                
-    ## 16     Ensembl 75 Feb 2014 https://feb2014.archive.ensembl.org      75                
-    ## 17     Ensembl 54 May 2009 https://may2009.archive.ensembl.org      54
+    ##           name     date                                 url version current_release
+    ## 1  Ensembl 116 Jun 2026 https://jun2026.archive.ensembl.org     116                
+    ## 2  Ensembl 115 Sep 2025 https://sep2025.archive.ensembl.org     115                
+    ## 3  Ensembl 114 May 2025 https://may2025.archive.ensembl.org     114                
+    ## 4  Ensembl 113 Oct 2024 https://oct2024.archive.ensembl.org     113                
+    ## 5  Ensembl 112 May 2024 https://may2024.archive.ensembl.org     112                
+    ## 6  Ensembl 111 Jan 2024 https://jan2024.archive.ensembl.org     111                
+    ## 7  Ensembl 110 Jul 2023 https://jul2023.archive.ensembl.org     110                
+    ## 8  Ensembl 109 Feb 2023 https://feb2023.archive.ensembl.org     109                
+    ## 9  Ensembl 108 Oct 2022 https://oct2022.archive.ensembl.org     108                
+    ## 10 Ensembl 107 Jul 2022 https://jul2022.archive.ensembl.org     107                
+    ## 11 Ensembl 106 Apr 2022 https://apr2022.archive.ensembl.org     106                
+    ## 12 Ensembl 105 Dec 2021 https://dec2021.archive.ensembl.org     105                
+    ## 13 Ensembl 104 May 2021 https://may2021.archive.ensembl.org     104                
+    ## 14 Ensembl 103 Feb 2021 https://feb2021.archive.ensembl.org     103                
+    ## 15 Ensembl 102 Nov 2020 https://nov2020.archive.ensembl.org     102                
+    ## 16 Ensembl 101 Aug 2020 https://aug2020.archive.ensembl.org     101                
+    ## 17 Ensembl 100 Apr 2020 https://apr2020.archive.ensembl.org     100                
+    ## 18  Ensembl 99 Jan 2020 https://jan2020.archive.ensembl.org      99                
+    ## 19  Ensembl 98 Sep 2019 https://sep2019.archive.ensembl.org      98                
+    ## 20  Ensembl 97 Jul 2019 https://jul2019.archive.ensembl.org      97                
+    ## 21  Ensembl 96 Apr 2019 https://apr2019.archive.ensembl.org      96                
+    ## 22  Ensembl 95 Jan 2019 https://jan2019.archive.ensembl.org      95                
+    ## 23  Ensembl 94 Oct 2018 https://oct2018.archive.ensembl.org      94                
+    ## 24  Ensembl 93 Jul 2018 https://jul2018.archive.ensembl.org      93                
+    ## 25  Ensembl 92 Apr 2018 https://apr2018.archive.ensembl.org      92                
+    ## 26  Ensembl 91 Dec 2017 https://dec2017.archive.ensembl.org      91                
+    ## 27  Ensembl 90 Aug 2017 https://aug2017.archive.ensembl.org      90                
+    ## 28  Ensembl 89 May 2017 https://may2017.archive.ensembl.org      89                
+    ## 29  Ensembl 88 Mar 2017 https://mar2017.archive.ensembl.org      88                
+    ## 30  Ensembl 87 Dec 2016 https://dec2016.archive.ensembl.org      87                
+    ## 31  Ensembl 86 Oct 2016 https://oct2016.archive.ensembl.org      86                
+    ## 32  Ensembl 80 May 2015 https://may2015.archive.ensembl.org      80                
+    ## 33  Ensembl 77 Oct 2014 https://oct2014.archive.ensembl.org      77                
+    ## 34  Ensembl 75 Feb 2014 https://feb2014.archive.ensembl.org      75                
+    ## 35  Ensembl 54 May 2009 https://may2009.archive.ensembl.org      54
 
 Alternatively, one can use the <https://www.ensembl.org> website to find
 an archived version. From the main page scroll down the bottom of the
@@ -246,22 +219,12 @@ how to query Ensembl 110.
 ``` r
 
 listEnsembl(version = 110)
-```
-
-    ## Error in `req_perform()`:
-    ## ! HTTP 500 Internal Server Error.
-
-``` r
-
 ensembl_110 <- useEnsembl(
   biomart = "genes",
   dataset = "hsapiens_gene_ensembl",
   version = 110
 )
 ```
-
-    ## Error in `req_perform()`:
-    ## ! HTTP 500 Internal Server Error.
 
 ### Using Ensembl Genomes
 
@@ -339,18 +302,15 @@ function shows you all available filters in the selected dataset.
 ``` r
 
 filters <- listFilters(ensembl)
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 filters[1:5, ]
 ```
 
-    ## Error:
-    ## ! object 'filters' not found
+    ##              name              description
+    ## 1 chromosome_name Chromosome/scaffold name
+    ## 2           start                    Start
+    ## 3             end                      End
+    ## 4      band_start               Band Start
+    ## 5        band_end                 Band End
 
 *Attributes* define the data we are interested in retrieving. For
 example, maybe we want to retrieve the gene symbols or chromosomal
@@ -361,23 +321,20 @@ function displays all available attributes in the selected dataset.
 ``` r
 
 attributes <- listAttributes(ensembl)
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 attributes[1:5, ]
 ```
 
-    ## Error in `attributes[1:5, ]`:
-    ## ! object of type 'builtin' is not subsettable
+    ##                            name                  description         page
+    ## 1               ensembl_gene_id               Gene stable ID feature_page
+    ## 2       ensembl_gene_id_version       Gene stable ID version feature_page
+    ## 3         ensembl_transcript_id         Transcript stable ID feature_page
+    ## 4 ensembl_transcript_id_version Transcript stable ID version feature_page
+    ## 5            ensembl_peptide_id            Protein stable ID feature_page
 
 The
 [`getBM()`](https://huber-group-embl.github.io/biomaRt/reference/getBM.md)
 function is the primary query function in
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)*. It has four
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)*. It has four
 main arguments:
 
 - `attributes`: is a vector of attributes that one wants to retrieve (=
@@ -403,7 +360,7 @@ function with hard coded filter and attribute names.*
 
 Now that we selected a BioMart database and dataset, and know about
 attributes, filters, and the values for filters; we can build a
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* query. Let’s
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* query. Let’s
 make an easy query for the following problem: We have a list of
 Affymetrix identifiers from the u133plus2 platform and we want to
 retrieve the corresponding EntrezGene identifiers using the Ensembl
@@ -431,8 +388,10 @@ getBM(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##   affy_hg_u133_plus_2 entrezgene_id
+    ## 1           207500_at           838
+    ## 2           202763_at           836
+    ## 3         209310_s_at           837
 
 ### Searching for filters and attributes
 
@@ -443,7 +402,7 @@ and
 will return every available option for their respective types, which can
 produce a very long output where it is hard to find the value you are
 interested in.
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* also
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* also
 provides the functions
 [`searchAttributes()`](https://huber-group-embl.github.io/biomaRt/reference/listAttributes.md)
 and
@@ -461,8 +420,10 @@ returns the details for all attributes that contain the pattern
 searchAttributes(mart = ensembl, pattern = "hgnc")
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##               name        description         page
+    ## 63         hgnc_id            HGNC ID feature_page
+    ## 64     hgnc_symbol        HGNC symbol feature_page
+    ## 95 hgnc_trans_name Transcript name ID feature_page
 
 For advanced use, note that the *pattern* argument takes a regular
 expression. This means you can create more complex queries if required.
@@ -478,8 +439,14 @@ be appropriate for our example.
 searchFilters(mart = ensembl, pattern = "ensembl.*id")
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##                             name                                                    description
+    ## 54               ensembl_gene_id                       Gene stable ID(s) [e.g. ENSG00000000003]
+    ## 55       ensembl_gene_id_version       Gene stable ID(s) with version [e.g. ENSG00000000003.18]
+    ## 56         ensembl_transcript_id                 Transcript stable ID(s) [e.g. ENST00000000233]
+    ## 57 ensembl_transcript_id_version Transcript stable ID(s) with version [e.g. ENST00000000233.10]
+    ## 58            ensembl_peptide_id                    Protein stable ID(s) [e.g. ENSP00000000233]
+    ## 59    ensembl_peptide_id_version     Protein stable ID(s) with version [e.g. ENSP00000000233.5]
+    ## 60               ensembl_exon_id                              Exon ID(s) [e.g. ENSE00000000001]
 
 From this we can compare *ENST00000577249.1* with the examples given in
 the description column, and see it is a Transcript ID with version. Thus
@@ -511,9 +478,6 @@ list the possible chromosome names you could run the following:
 listFilterOptions(mart = ensembl, filter = "chromosome_name")
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
 It is also possible to search the list of available values via
 [`searchFilterOptions()`](https://huber-group-embl.github.io/biomaRt/reference/listFilterOptions.md).
 In the two examples below, the first returns all chromosome names
@@ -525,8 +489,8 @@ descriptions that contain the string “*Crohn*”.
 searchFilterOptions(mart = ensembl, filter = "chromosome_name", pattern = "^GL")
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##  [1] "GL000008.2" "GL000009.2" "GL000194.1" "GL000195.1" "GL000205.2" "GL000213.1" "GL000214.1"
+    ##  [8] "GL000216.2" "GL000218.1" "GL000219.1" "GL000220.1" "GL000221.1" "GL000224.1" "GL000225.1"
 
 ``` r
 
@@ -537,15 +501,15 @@ searchFilterOptions(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ## [1] "INFLAMMATORY BOWEL DISEASE CROHN DISEASE 1"  "INFLAMMATORY BOWEL DISEASE CROHN DISEASE 10"
+    ## [3] "INFLAMMATORY BOWEL DISEASE CROHN DISEASE 19" "INFLAMMATORY BOWEL DISEASE CROHN DISEASE 30"
 
 ### Finding out more information on filters
 
 #### filterType
 
 Boolean filters need a value TRUE or FALSE in
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)*. Setting the
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)*. Setting the
 value TRUE will include all information that fulfil the filter
 requirement. Setting FALSE will exclude the information that fulfills
 the filter requirement and will return all values that don’t fulfil the
@@ -561,8 +525,7 @@ to investigate the type of the filter you want to use.
 filterType("with_affy_hg_u133_plus_2", ensembl)
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ## [1] "boolean_list"
 
 ### Attribute Pages
 
@@ -579,18 +542,10 @@ function.
 ``` r
 
 pages <- attributePages(ensembl)
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 pages
 ```
 
-    ## Error:
-    ## ! object 'pages' not found
+    ## [1] "feature_page" "structure"    "homologs"     "snp"          "snp_somatic"  "sequences"
 
 To show us a smaller list of attributes which belong to a specific page,
 we can now specify this in the
@@ -602,8 +557,13 @@ function.[^3]
 head(listAttributes(ensembl, page = "feature_page"))
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##                            name                  description         page
+    ## 1               ensembl_gene_id               Gene stable ID feature_page
+    ## 2       ensembl_gene_id_version       Gene stable ID version feature_page
+    ## 3         ensembl_transcript_id         Transcript stable ID feature_page
+    ## 4 ensembl_transcript_id_version Transcript stable ID version feature_page
+    ## 5            ensembl_peptide_id            Protein stable ID feature_page
+    ## 6    ensembl_peptide_id_version    Protein stable ID version feature_page
 
 We now get a short list of attributes related to the region where the
 genes are located.
@@ -700,20 +660,20 @@ So why would we want to do this when we already have functions like
 [`getBM()`](https://huber-group-embl.github.io/biomaRt/reference/getBM.md)?
 For two reasons: 1) for people who are familiar with select and it’s
 helper methods, they can now proceed to use
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* making the
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* making the
 same kinds of calls that are already familiar to them and 2) because the
 select method is implemented in many places elsewhere, the fact that
 these methods are shared allows for more convenient programmatic access
 of all these resources. An example of a package that takes advantage of
 this is the
-*[OrganismDbi](https://bioconductor.org/packages/3.23/OrganismDbi)*
+*[OrganismDbi](https://bioconductor.org/packages/3.24/OrganismDbi)*
 package. Where several packages can be accessed as if they were one
 resource.
 
 ## Result Caching
 
 To save time and computing resources
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* will attempt
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* will attempt
 to identify when you are re-running a query you have executed before.
 Each time a new query is run, the results will be saved to a cache on
 your computer. If a query is identified as having been run previously,
@@ -731,8 +691,8 @@ biomartCacheInfo()
 
     ## biomaRt cache
     ## - Location: /home/runner/.cache/R/biomaRt
-    ## - No. of files: 3
-    ## - Total size: 9.8 Kb
+    ## - No. of files: 15
+    ## - Total size: 270.1 Kb
 
 The cache can be deleted using the command
 [`biomartCacheClear()`](https://huber-group-embl.github.io/biomaRt/reference/biomartCache.md).
@@ -753,14 +713,14 @@ biomartCacheInfo()
 ```
 
     ## biomaRt cache
-    ## - Location: /tmp/RtmpODRszL
+    ## - Location: /tmp/RtmpLNSlld
     ## - No. of files: 0
     ## - Total size: 0 bytes
 
 ## biomaRt helper functions
 
 This section describes a set of
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* helper
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* helper
 functions that can be used to export FASTA format sequences, retrieve
 values for certain filters and exploring the available filters and
 attributes in a more systematic manner.
@@ -778,7 +738,7 @@ using the file argument.
 
 In the sections below a variety of example queries are described. Every
 example is written as a task, and we have to come up with a
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* solution to
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* solution to
 the problem.
 
 ### Annotate a set of Affymetrix identifiers with HUGO symbol and chromosomal locations of corresponding genes
@@ -819,8 +779,10 @@ getBM(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##   affy_hg_u133_plus_2 hgnc_symbol chromosome_name start_position end_position  band
+    ## 1           207500_at       CASP5              11      104991932    105023169 q22.3
+    ## 2           202763_at       CASP3               4      184627695    184650418 q35.1
+    ## 3         209310_s_at       CASP4              11      104942866    104969366 q22.3
 
 ### Annotate a set of EntrezGene identifiers with GO annotation
 
@@ -843,18 +805,16 @@ goids <- getBM(
   values = entrez,
   mart = ensembl
 )
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 head(goids)
 ```
 
-    ## Error:
-    ## ! object 'goids' not found
+    ##   entrezgene_id      go_id
+    ## 1           673 GO:0005524
+    ## 2           673 GO:0007165
+    ## 3           673 GO:0006468
+    ## 4           673 GO:0004672
+    ## 5           673 GO:0000166
+    ## 6           673 GO:0016740
 
 ### Retrieve all HUGO gene symbols of genes that are located on chromosomes 17,20 or Y, and are associated with specific GO terms
 
@@ -881,8 +841,9 @@ getBM(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##   hgnc_symbol
+    ## 1     RPS6KB1
+    ## 2        CDK3
 
 ### Annotate set of idenfiers with INTERPRO protein domain identifiers
 
@@ -899,18 +860,26 @@ ipro <- getBM(
   values = refseqids,
   mart = ensembl
 )
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 ipro
 ```
 
-    ## Error:
-    ## ! object 'ipro' not found
+    ##    refseq_mrna  interpro                                               interpro_description
+    ## 1    NM_000546 IPR008967      p53-like transcription factor, DNA-binding domain superfamily
+    ## 2    NM_000546 IPR036674                        p53-like tetramerisation domain superfamily
+    ## 3    NM_000546 IPR012346 p53/RUNT-type transcription factor, DNA-binding domain superfamily
+    ## 4    NM_000546 IPR002117                                       p53 tumour suppressor family
+    ## 5    NM_000546 IPR011615                                            p53, DNA-binding domain
+    ## 6    NM_000546 IPR057064                                        p53, central conserved site
+    ## 7    NM_000546 IPR010991                                        p53, tetramerisation domain
+    ## 8    NM_000546 IPR040926               Cellular tumor antigen p53, transactivation domain 2
+    ## 9    NM_000546 IPR013872                                        p53, transactivation domain
+    ## 10   NM_005359 IPR003619                                       MAD homology 1, Dwarfin-type
+    ## 11   NM_005359 IPR008984                                        SMAD/FHA domain superfamily
+    ## 12   NM_005359 IPR017855                                       SMAD-like domain superfamily
+    ## 13   NM_005359 IPR001132                                          SMAD domain, Dwarfin-type
+    ## 14   NM_005359 IPR013019                                                  MAD homology, MH1
+    ## 15   NM_005359 IPR036578                                        SMAD MH1 domain superfamily
+    ## 16   NM_005359 IPR013790                                                            Dwarfin
 
 ### Select all Affymetrix identifiers on the hgu133plus2 chip and Ensembl gene identifiers for genes located on chromosome 16 between basepair 1100000 and 1250000.
 
@@ -931,8 +900,33 @@ getBM(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##    affy_hg_u133_plus_2 ensembl_gene_id
+    ## 1                      ENSG00000292423
+    ## 2                      ENSG00000260702
+    ## 3                      ENSG00000260532
+    ## 4            215502_at ENSG00000260532
+    ## 5                      ENSG00000292400
+    ## 6                      ENSG00000292401
+    ## 7                      ENSG00000273551
+    ## 8            205845_at ENSG00000196557
+    ## 9                      ENSG00000196557
+    ## 10                     ENSG00000260403
+    ## 11                     ENSG00000259910
+    ## 12                     ENSG00000261294
+    ## 13         220339_s_at ENSG00000116176
+    ## 14         210084_x_at ENSG00000197253
+    ## 15         217023_x_at ENSG00000197253
+    ## 16         216474_x_at ENSG00000197253
+    ## 17         205683_x_at ENSG00000197253
+    ## 18         207134_x_at ENSG00000197253
+    ## 19         215382_x_at ENSG00000197253
+    ## 20                     ENSG00000292385
+    ## 21         210084_x_at ENSG00000172236
+    ## 22         217023_x_at ENSG00000172236
+    ## 23         216474_x_at ENSG00000172236
+    ## 24         205683_x_at ENSG00000172236
+    ## 25         207134_x_at ENSG00000172236
+    ## 26         215382_x_at ENSG00000172236
 
 ### Retrieve all EntrezGene identifiers and HUGO gene symbols of genes which have a “MAP kinase activity” GO term associated with it.
 
@@ -950,8 +944,27 @@ getBM(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##    entrezgene_id hgnc_symbol
+    ## 1           1022        CDK7
+    ## 2         225689      MAPK15
+    ## 3           6300      MAPK12
+    ## 4           5596       MAPK4
+    ## 5           5600      MAPK11
+    ## 6           5595       MAPK3
+    ## 7           6885      MAP3K7
+    ## 8           1432      MAPK14
+    ## 9           5597       MAPK6
+    ## 10          5127       CDK16
+    ## 11          5594       MAPK1
+    ## 12          5891         MOK
+    ## 13          2932       GSK3B
+    ## 14          8621       CDK13
+    ## 15          5599       MAPK8
+    ## 16          5601       MAPK9
+    ## 17          5603      MAPK13
+    ## 18          5602      MAPK10
+    ## 19         51701         NLK
+    ## 20          5598       MAPK7
 
 ### Given a set of EntrezGene identifiers, retrieve 100bp upstream promoter sequences
 
@@ -1024,14 +1037,16 @@ getSequence(
 )
 ```
 
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
+    ##   coding_gene_flank entrezgene_id
+    ## 1                NA          7157
+    ## 2                NA           673
+    ## 3                NA           837
 
 One further thing to note is that, although we are searching for genes
 based on their NCBI Gene IDs, Ensembl BioMart doesn’t allow some ID
 types (including NCBI IDs) to be returned directly. To try and
 accommodate this
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* attempts to
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* attempts to
 map the query IDs to Ensembl Gene IDs internally before finding the
 sequence information. If no such mapping exists (or at least isn’t found
 in Ensembl) then no sequence will be returned for the affected IDs.
@@ -1055,18 +1070,25 @@ utr5 <- getSequence(
   seqType = "5utr",
   mart = ensembl
 )
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 utr5
 ```
 
-    ## Error:
-    ## ! object 'utr5' not found
+    ##                                                                                                                                                 5utr
+    ## 1 AGTCAGTCCCTAGGGAACTTCCTGTTGTCACCACACCTCTGAGTCGTCTGAGCTCACTGTGAGCAAAATCCCACAGTGGAAACTCTTAAGCCTCTGCGAAGTAAATCATTCTTGTGAATGTGACACACGATCTCTCCAGTTTCCAT
+    ## 2                                                                                                                               Sequence unavailable
+    ## 3                              ACCACACCTCTGAGTCGTCTGAGCTCACTGTGAGCAAAATCCCACAGTGGAAACTCTTAAGCCTCTGCGAAGTAAATCATTCTTGTGAATGTGACACACGATCTCTCCAGTTTCCAT
+    ## 4       TCCCTAGGGAACTTCCTGTTGTCACCACACCTCTGAGTCGTCTGAGCTCACTGTGAGCAAAATCCCACAGTGGAAACTCTTAAGCCTCTGCGAAGTAAATCATTCTTGTGAATGTGACACACGATCTCTCCAGTTTCCAT
+    ## 5                                                                                                            ATTCTTGTGAATGTGACACACGATCTCTCCAGTTTCCAT
+    ## 6        CCCTAGGGAACTTCCTGTTGTCACCACACCTCTGAGTCGTCTGAGCTCACTGTGAGCAAAATCCCACAGTGGAAACTCTTAAGCCTCTGCGAAGTAAATCATTCTTGTGAATGTGACACACGATCTCTCCAGTTTCCAT
+    ## 7                                                                                                                               Sequence unavailable
+    ##   entrezgene_id
+    ## 1        200879
+    ## 2            NA
+    ## 3        200879
+    ## 4        200879
+    ## 5        200879
+    ## 6        200879
+    ## 7        200879
 
 ### Retrieve protein sequences for a given list of EntrezGene identifiers
 
@@ -1084,18 +1106,27 @@ protein <- getSequence(
   seqType = "peptide",
   mart = ensembl
 )
-```
-
-    ## Error in `martCheck()`:
-    ## ! No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information
-
-``` r
-
 protein
 ```
 
-    ## Error:
-    ## ! object 'protein' not found
+    ##                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     peptide
+    ## 1 MFRGAWMWPGKDAAALTICCCCCCWAPRPSDKPCADSERAQRWRLSLASLLFFTVLLADHLWLCAGARPRARELSSAMRPPWGAGRERQPVPPRAVLPLPPPPPGEPSAPPGTCGPRYSNLTKAAPAAGSRPVCGGVPEPTGLDAACTKLQSLQRLFEPTTPAPPLRPPDSLSRAPAEFPSAKKNLLKGHFRNFTLSFCDTYTVWDLLLGMDRPDSLDCSLDTLMGDLLAVVASPGSGAWEACSNCIEAYQRLDRHAQEKYDEFDLVLHKYLQAEEYSIRSCTKGCKAVYKAWLCSEYFSVTQQECQRWVPCKQYCLEVQTRCPFILPDNEEMVYGGLPGFICTGLLDTSPKRLETKCCDVQWVSCEAKKKKFKESEAPKTHQQQFHHSYFHHYHQQYHHYHPHHDPPGRVSNKPALLPVSGGSRLSPSRIRLCVLVLMLLHTVVSFSSNQGGGGLGLETLPALEEGLTREE*
+    ## 2                                                                                                                                                                                     MFRGAWMWPGKDAAALTICCCCCCWAPRPSDKPCADSERAQRWRLSLASLLFFTVLLADHLWLCAGARPRARELSSAMRPPWGAGRERQPVPPRAVLPLPPPPPGEPSAPPGTCGPRYSNLTKAAPAAGSRPVCGGVPEPTGLDAACTKLQSLQRLFEPTTPAPPLRPPDSLSRAPAEFPSAKKNLLKGHFRNFTLSFCDTYTVWDLLLGMDRPDSLDCSLDTLMGDLLAVVASPGSGAWEACSNCIEAYQRLDRHAQEKYDEFDLVLHKYLQAEEYSIRSCTKGCKKLCAH*
+    ## 3                                                                                                                                     MFRGAWMWPGKDAAALTICCCCCCWAPRPSDKPCADSERAQRWRLSLASLLFFTVLLADHLWLCAGARPRARELSSAMRPPWGAGRERQPVPPRAVLPLPPPPPGEPSAPPGTCGPRYSNLTKAAPAAGSRPVCGGVPEPTGLDAACTKLQSLQRLFEPTTPAPPLRPPDSLSRAPAEFPSAKKNLLKGHFRNFTLSFCDTYTVWDLLLGMDRPDSLDCSLDTLMGDLLAVVASPGSGAWEACSNCIEAYQRLDRHAQEKYDEFDLVLHKYLQAEEYSIRSCTKGCKRLELNVLGLAGAGGRPKMGGRIFGNQTLTLWLLPVGERTSTPGGGAHHTLDLM*
+    ## 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                      Sequence unavailable
+    ## 5                                                                                                                                                                                                                                                                                                                                                                                                        MESPKKKNQQLKVGILHLGSRQKKIRIQLRSQCATWKVICKSCISQTPGINLDLGSGVKVKIIPKEEHCKMPEAGEEQPQV*
+    ## 6                                                                                                                                                                                                                                                                                                                                                                                                                    MESPKKKNQQLKVGILHLGSRQKKIRIQLRSQVLGREMRDMEGDLQELHQSNTGDKSGFGFRRQGEDNT*
+    ## 7                                                                                                                                                                                                                                                                                                                                                                                                          MESPKKKNQQLKVGILHLGSRQKKIRIQLRSQCATWKVICKSCISQTPGINLDLGSGVKVKIIPKEEHCKMPEAEQPQV*
+    ## 8                                                                                                                                                                                                                                                                                                                                                                                                           MESPKKKNQQLKVGILHLGSRQKKIRIQLRSQCATWKVICKSCISQTPGINLDLGSGVKVKIIPKEEHCKMPEAAFPQ*
+    ##   entrezgene_id
+    ## 1         27112
+    ## 2         27112
+    ## 3         27112
+    ## 4        653067
+    ## 5        653067
+    ## 6        653067
+    ## 7        653067
+    ## 8        653067
 
 ### Retrieve known SNPs located on the human chromosome 8 between positions 148350 and 148400
 
@@ -1200,18 +1231,11 @@ homologs <- getHomologs(
   species_from = "human",
   species_to = "mouse"
 )
-```
-
-    ## Error in `httr2::req_perform()`:
-    ## ! HTTP 503 Service Unavailable.
-
-``` r
-
 homologs
 ```
 
-    ## Error:
-    ## ! object 'homologs' not found
+    ##   ensembl_gene_id mmusculus_homolog_ensembl_gene
+    ## 1 ENSG00000139618             ENSMUSG00000041147
 
 Finally we can use the mouse Ensembl gene IDs found by
 [`getHomologs()`](https://huber-group-embl.github.io/biomaRt/reference/getHomologs.md)
@@ -1226,18 +1250,13 @@ BRCA2_mouse <- getBM(
   values = homologs$mmusculus_homolog_ensembl_gene,
   attributes = c("refseq_mrna", "chromosome_name", "start_position")
 )
-```
-
-    ## Error:
-    ## ! object 'homologs' not found
-
-``` r
-
 BRCA2_mouse
 ```
 
-    ## Error:
-    ## ! object 'BRCA2_mouse' not found
+    ##    refseq_mrna chromosome_name start_position
+    ## 1                            5      150446057
+    ## 2    NM_009765               5      150446057
+    ## 3 NM_001081001               5      150446057
 
 ## Connection troubleshooting
 
@@ -1248,10 +1267,10 @@ suggested code to fix the problem. If a suggested solution doesn’t work,
 or you have a new error not listed here, please reported it on the
 [Bioconductor Support Site](https://support.bioconductor.org/).
 
-### *[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* specific solutions
+### *[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* specific solutions
 
 If you are using
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* directly
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* directly
 make sure you are using
 [`useEnsembl()`](https://huber-group-embl.github.io/biomaRt/reference/useEnsembl.md)
 to create the **Mart** object, rather than
@@ -1264,60 +1283,16 @@ you to do anything further.
 ### Global connection settings
 
 If you are unable to modify the
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* code (for
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* code (for
 example if you are using another package that calls
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* as part of
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* as part of
 one if its functions) it’s still possible to modify the connection
 settings for your R session. Below are some reported error messages and
 code that has been known to resolve them. You will need to execute this
 code only once in an R session. The settings will then be saved to the
-*[biomaRt](https://bioconductor.org/packages/3.23/biomaRt)* cache and
+*[biomaRt](https://bioconductor.org/packages/3.24/biomaRt)* cache and
 will be used from then on when you try to connect to the Ensembl
 BioMart.
-
-#### Error: “SSL certificate problem”
-
-**Error message**
-
-    Error in curl::curl_fetch_memory(url, handle = handle) :
-    SSL certificate problem: unable to get local issuer certificate
-
-**Fix**
-
-``` r
-
-setEnsemblSSL(list(ssl_verifypeer = FALSE))
-```
-
-#### Error: “sslv3 alert handshake failure”
-
-**Error message**
-
-    Error in curl::curl_fetch_memory(url, handle = handle) :
-    error:14094410:SSL routines:ssl3_read_bytes:sslv3 alert handshake failure
-
-**Fix**
-
-If you’re running Ubuntu 20.04 or newer the following command should fix
-the issue.
-
-``` r
-
-setEnsemblSSL(list(ssl_cipher_list = "DEFAULT@SECLEVEL=1"))
-```
-
-If you encounter this error on Fedora 33, the code above doesn’t seem to
-work. At the moment, the only workaround we have discovered is to change
-the security settings at the system level. Please see more information
-at
-[fedoraproject.org](https://fedoraproject.org/wiki/Changes/StrongCryptoSettings2)
-and trouble shooting discussion at
-[GitHub](https://github.com/grimbough/biomaRt/issues/42). This change
-can be applied by running the following command in a terminal outside of
-R, but please consider whether this is something you want to change. You
-could also consider alerting Ensembl to this issue.
-
-    update-crypto-policies --set LEGACY
 
 ## Session Info
 
@@ -1326,13 +1301,13 @@ could also consider alerting Ensembl to this issue.
 sessionInfo()
 ```
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R version 4.6.2 (2026-10-29)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.4 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8        LC_COLLATE=C.UTF-8    
@@ -1346,26 +1321,26 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] biomaRt_2.69.0   BiocStyle_2.40.0
+    ## [1] biomaRt_2.71.2   BiocStyle_2.40.0
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] KEGGREST_1.52.2      xfun_0.60            bslib_0.12.0         httr2_1.3.0         
-    ##  [5] Biobase_2.72.0       vctrs_0.7.3          tools_4.6.1          generics_0.1.4      
-    ##  [9] stats4_4.6.1         curl_7.1.0           tibble_3.3.1         AnnotationDbi_1.74.0
-    ## [13] RSQLite_3.53.3       blob_1.3.0           pkgconfig_2.0.3      dbplyr_2.6.0        
-    ## [17] desc_1.4.3           S4Vectors_0.50.1     lifecycle_1.0.5      compiler_4.6.1      
-    ## [21] stringr_1.6.0        textshaping_1.0.5    Biostrings_2.80.1    progress_1.2.3      
-    ## [25] Seqinfo_1.2.0        htmltools_0.5.9      sass_0.4.10          yaml_2.3.12         
+    ##  [1] KEGGREST_1.52.2      xfun_0.63            bslib_0.12.0         httr2_1.3.0         
+    ##  [5] Biobase_2.72.0       vctrs_0.7.4          tools_4.6.2          generics_0.1.4      
+    ##  [9] stats4_4.6.2         curl_8.3.0           tibble_3.3.1         AnnotationDbi_1.74.0
+    ## [13] RSQLite_3.54.1       blob_1.3.0           pkgconfig_2.0.3      dbplyr_2.6.1        
+    ## [17] desc_1.4.3           S4Vectors_0.50.3     lifecycle_1.0.5      compiler_4.6.2      
+    ## [21] stringr_1.6.0        textshaping_1.1.0    Biostrings_2.80.2    progress_1.2.3      
+    ## [25] Seqinfo_1.2.0        htmltools_0.5.9      sass_0.5.0           yaml_2.3.12         
     ## [29] pillar_1.11.1        pkgdown_2.2.1        crayon_1.5.3         jquerylib_0.1.4     
     ## [33] cachem_1.1.0         tidyselect_1.2.1     digest_0.6.39        stringi_1.8.9       
-    ## [37] dplyr_1.2.1          purrr_1.2.2          bookdown_0.47        fastmap_1.2.0       
+    ## [37] dplyr_1.2.1          purrr_1.3.0          bookdown_0.48        fastmap_1.2.0       
     ## [41] cli_3.6.6            magrittr_2.0.5       withr_3.0.3          prettyunits_1.2.0   
-    ## [45] filelock_1.0.3       bit64_4.8.4          rmarkdown_2.31       XVector_0.52.0      
-    ## [49] httr_1.4.8           bit_4.6.0            otel_0.2.0           ragg_1.5.2          
+    ## [45] filelock_1.0.3       bit64_4.8.6          rmarkdown_2.32       XVector_0.52.0      
+    ## [49] httr_1.4.9           bit_4.6.0            otel_0.3.0           ragg_1.6.0          
     ## [53] png_0.1-9            hms_1.1.4            memoise_2.0.1        evaluate_1.0.5      
-    ## [57] knitr_1.51           IRanges_2.46.0       BiocFileCache_3.2.0  rlang_1.3.0         
-    ## [61] glue_1.8.1           DBI_1.3.0            xml2_1.6.0           BiocManager_1.30.27 
-    ## [65] BiocGenerics_0.58.1  jsonlite_2.0.0       R6_2.6.1             systemfonts_1.3.2   
+    ## [57] knitr_1.52           IRanges_2.46.0       BiocFileCache_3.2.0  rlang_1.3.0         
+    ## [61] glue_1.8.1           DBI_1.4.0            xml2_1.6.0           BiocManager_1.30.27 
+    ## [65] BiocGenerics_0.58.1  jsonlite_2.0.0       R6_2.6.1             systemfonts_1.3.6   
     ## [69] fs_2.1.0
 
 [^1]: this is how Ensembl name the database on their server

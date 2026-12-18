@@ -16,7 +16,8 @@ listMarts(
   port,
   includeHosts = FALSE,
   http_config = list(),
-  verbose = FALSE
+  verbose = FALSE,
+  useCache = TRUE
 )
 ```
 
@@ -59,6 +60,12 @@ listMarts(
 
   Give detailed output of what the method is doing, for debugging
   purposes.
+
+- useCache:
+
+  If `useCache = TRUE` (the default) biomaRt will try to store
+  successful query results on disk, and will load these if a query is
+  run again, rather than contacting the upstream server.
 
 ## Details
 

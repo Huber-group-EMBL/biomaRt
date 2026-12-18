@@ -5,7 +5,7 @@ This function selects a dataset and updates the Mart object
 ## Usage
 
 ``` r
-useDataset(dataset, mart, verbose = FALSE)
+useDataset(dataset, mart, verbose = FALSE, useCache = TRUE)
 ```
 
 ## Arguments
@@ -25,6 +25,12 @@ useDataset(dataset, mart, verbose = FALSE)
 - verbose:
 
   Give detailed output of what the method is doing, for debugging
+
+- useCache:
+
+  If `useCache = TRUE` (the default) biomaRt will try to store
+  successful query results on disk, and will load these if a query is
+  run again, rather than contacting the upstream server.
 
 ## Author
 
