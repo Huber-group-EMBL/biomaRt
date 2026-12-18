@@ -33,7 +33,7 @@
     ) |>
     req_timeout(10) |>
     req_options(!!!http_config) |>
-    req_retry(max_tries = 3) |>
+    .req_retry_transient() |>
     req_error(is_error = \(resp) FALSE)
 
   html <- req_perform(html_request)
