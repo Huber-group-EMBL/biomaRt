@@ -4,11 +4,8 @@ CHANGES IN VERSION 2.72.0
 MINOR IMPROVEMENTS
 
  o Requests to BioMart and the Ensembl REST API are now retried up to 5 times
- when the server answers with HTTP 429 or 509 (rate limited) or a transient
- server error (500, 502, 503, 504). biomaRt waits for the server's `Retry-After`
- header when it sends one, and otherwise backs off exponentially. When the
- server asks for a wait longer than 60 seconds, biomaRt stops instead and the
- error says how long the server asked it to wait.
+ on rate limiting or transient server errors. Server-requested waits over 60
+ seconds produce an error instead.
 
 CHANGES IN VERSION 2.70.0
 -------------------------
