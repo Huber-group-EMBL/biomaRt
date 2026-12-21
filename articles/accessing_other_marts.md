@@ -145,7 +145,7 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] biomaRt_2.71.2   BiocStyle_2.40.0
+    ## [1] biomaRt_2.71.3   BiocStyle_2.40.0
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] sass_0.5.0           generics_0.1.4       stringi_1.8.9        RSQLite_3.54.1      
