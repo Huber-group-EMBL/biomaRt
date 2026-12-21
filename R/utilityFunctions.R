@@ -363,12 +363,12 @@
 
 #' @rdname listDatasets
 #' @export
-searchDatasets <- function(mart, pattern = ".*") {
+searchDatasets <- function(mart, pattern = ".*", useCache = TRUE) {
   if (missing(mart)) {
     stop("Argument 'mart' must be specified")
   }
 
-  datasets <- listDatasets(mart)
+  datasets <- listDatasets(mart, useCache = useCache)
   res <- .searchInternal(pattern = pattern, data = datasets)
 
   if (is.null(res)) {

@@ -7,6 +7,8 @@ MINOR IMPROVEMENTS
  on rate limiting or transient server errors. Server-requested waits over 60
  seconds produce an error instead.
  o Fewer requests are made to the upstream server when using this package.
+ o `searchDatasets` has gained a `useCache` argument, which defaults to `TRUE`, 
+ to reduce the load on the upstream server.
 
 CHANGES IN VERSION 2.70.0
 -------------------------
