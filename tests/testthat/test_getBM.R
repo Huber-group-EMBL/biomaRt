@@ -78,6 +78,22 @@ test_that("getBM doesn't convert T/F alleles into TRUE/FALSE", {
     ".submitQueryXML",
     "Variant name\tMinor allele (ALL)\nrs1528723\tT\n"
   )
+  testthat::local_mocked_bindings(
+    .listMarts = function(...) {
+      data.frame(
+        biomart = c(
+          "ENSEMBL_MART_ENSEMBL",
+          "ENSEMBL_MART_SNP",
+          "ENSEMBL_MART_FUNCGEN"
+        ),
+        version = c(
+          "Ensembl Genes 116",
+          "Ensembl Variation 116",
+          "Ensembl Regulation 116"
+        )
+      )
+    }
+  )
   snp_ensembl <- useEnsembl(
     biomart = "snp",
     dataset = "hsapiens_snp",
