@@ -415,6 +415,7 @@ useMart <- function(
   mart <- Mart(
     biomart = biomart,
     vschema = marts$vschema[mindex],
+    version = as.character(marts$version[mindex]),
     host = paste0(host, ":", port, marts$path[mindex], redirect),
     http_config = http_config
   )
