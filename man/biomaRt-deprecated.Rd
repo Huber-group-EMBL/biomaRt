@@ -5,6 +5,7 @@
 \alias{filterOptions}
 \alias{searchFilterValues}
 \alias{listFilterValues}
+\alias{setEnsembSSL}
 \title{Deprecated and defunct functions in package \pkg{biomaRt}}
 \description{
 These functions have been removed from biomaRt and replaced with
@@ -17,5 +18,6 @@ indicated below:
 \item filterOptions: \code{\link[=listFilterOptions]{listFilterOptions()}}
 \item listFilterValues: \code{\link[=listFilterOptions]{listFilterOptions()}}
 \item searchFilterValues: \code{\link[=searchFilterOptions]{searchFilterOptions()}}
+\item setEnsemblSSL
 }
 }

@@ -173,7 +173,6 @@ listEnsemblArchives <- function(fetch = TRUE) {
       mart = mart,
       host = host,
       verbose = verbose,
-      http_config = .getEnsemblSSL(),
       port = .guess_port(host),
       ensemblRedirect = TRUE
     )
@@ -392,9 +391,6 @@ useEnsembl <- function(
     biomart
   )
 
-  ## test https connection and store required settings
-  http_config <- .getEnsemblSSL()
-
   ## a crude check to ensure the sub-domain is included.  Otherwise queries will fail
   if (!missing(host)) {
     no_subdomain <- grepl(
@@ -487,8 +483,6 @@ listEnsemblGenomes <- function(includeHosts = FALSE, host = NULL) {
     )
   }
 
-  http_config <- .getEnsemblSSL()
-
   marts <- lapply(host, FUN = function(x) {
     as.data.frame(
       .listMarts(
@@ -531,8 +525,6 @@ useEnsemblGenomes <- function(biomart, dataset, host = NULL) {
   martDetails <- marts[which(marts$biomart == biomart), ]
 
   host <- paste0("https://", martDetails$host)
-
-  http_config <- .getEnsemblSSL()
 
   ens <- .useMart(
     biomart = biomart,

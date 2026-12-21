@@ -26,7 +26,6 @@ export(searchDatasets)
 export(searchFilterOptions)
 export(searchFilterValues)
 export(searchFilters)
-export(setEnsemblSSL)
 export(useDataset)
 export(useEnsembl)
 export(useEnsemblGenomes)
@@ -78,7 +77,6 @@ importFrom(stringr,
 importFrom(utils,
   edit,
   head,
-  modifyList,
   read.table,
   tail
 )

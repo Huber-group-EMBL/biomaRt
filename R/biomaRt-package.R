@@ -3,16 +3,16 @@
 #' These functions have been removed from biomaRt and replaced with
 #' alternatives.
 #'
-#'
 #' The following functions are defunct and no longer work; use the replacement
 #' indicated below:
 #'
 #' * filterOptions: [listFilterOptions()]
 #' * listFilterValues: [listFilterOptions()]
 #' * searchFilterValues: [searchFilterOptions()]
+#' * setEnsemblSSL
 #'
 #' @name biomaRt-deprecated
-#' @aliases filterOptions searchFilterValues listFilterValues
+#' @aliases filterOptions searchFilterValues listFilterValues setEnsembSSL
 NULL
 
 #' @keywords internal
