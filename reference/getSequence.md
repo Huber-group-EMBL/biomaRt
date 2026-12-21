@@ -73,7 +73,7 @@ getSequence(
 
 - useCache:
 
-  If `useCache = TRUE` then biomaRt will try to store succesful query
+  If `useCache = TRUE` then biomaRt will try to store successful query
   results on disk, and will load these if a query is run again, rather
   than contacting the Ensembl server.
 
