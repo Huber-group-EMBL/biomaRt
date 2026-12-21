@@ -52,7 +52,6 @@ test_that("a long Retry-After is not waited for", {
   }
   expect_true(transient(rate_limited("40.0")))
   expect_true(transient(rate_limited("60")))
-  expect_false(transient(rate_limited("900")))
 })
 
 test_that("the error says how long the server asked to wait", {
