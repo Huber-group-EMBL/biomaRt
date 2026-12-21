@@ -147,10 +147,20 @@ listEnsemblArchives <- function(fetch = TRUE) {
   GRCh = NULL,
   verbose = FALSE
 ) {
-  if (is.null(version)) {
-    version_num <- getCurrentEnsemblRelease()
-  } else {
+  if (!is.null(version) && !is.null(GRCh)) {
+    stop(
+      "version and GRCh arguments cannot be used together.\n",
+      "Please specify only the 'version' or 'GRCh' argument.",
+      call. = FALSE
+    )
+  }
+
+  if (!is.null(version)) {
     version_num <- version
+  } else if (!is.null(GRCh)) {
+    version_num <- paste0("GRCh", GRCh)
+  } else {
+    version_num <- getCurrentEnsemblRelease()
   }
 
   ## determine if a cached version exists and if it's less than one week old
