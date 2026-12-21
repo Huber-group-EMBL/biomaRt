@@ -425,9 +425,8 @@ useMart <- function(
     http_config = http_config
   )
 
-  BioMartVersion <- bmVersion(mart, verbose = verbose)
-
   if (verbose) {
+    BioMartVersion <- bmVersion(mart, verbose = verbose)
     writeLines(paste(
       "BioMartServer running BioMart version:",
       BioMartVersion
