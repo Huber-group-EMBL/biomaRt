@@ -49,6 +49,7 @@
   .hashStrings(
     host,
     mart@biomart,
+    mart@version,
     mart@dataset,
     attributes,
     filters,
