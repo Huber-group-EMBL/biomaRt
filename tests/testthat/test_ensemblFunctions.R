@@ -51,9 +51,15 @@ test_that("Ensembl URLs are constructed correctly", {
   expect_silent(.constructEnsemblURL(version = "100")) |>
     expect_equal("https://apr2020.archive.ensembl.org")
 
-  expect_error(
-    .constructEnsemblURL(version = "00"),
-    regexp = "Specified Ensembl version is not available"
+  testthat::with_mocked_bindings(
+    # force fetch=TRUE to act as fetch=FALSE to avoid live requests
+    listEnsemblArchives = function(...) {
+      return(ensembl_versions)
+    },
+    expect_error(
+      .constructEnsemblURL(version = "00"),
+      regexp = "Specified Ensembl version is not available"
+    )
   )
 
   ## combinations ##
