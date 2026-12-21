@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">biomaRt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.71.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.71.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,9 @@
 <h2 class="pkg-version" data-toc-text="2.72.0" id="changes-in-biomart-version-2720">CHANGES IN biomaRt VERSION 2.72.0<a class="anchor" aria-label="anchor" href="#changes-in-biomart-version-2720"></a></h2>
 <div class="section level3">
 <h3 id="minor-improvements-2-72-0">MINOR IMPROVEMENTS<a class="anchor" aria-label="anchor" href="#minor-improvements-2-72-0"></a></h3>
-<ul><li>Requests to BioMart and the Ensembl REST API are now retried up to 5 times on rate limiting or transient server errors. Server-requested waits over 60 seconds produce an error instead.</li>
+<ul><li><p>Requests to BioMart and the Ensembl REST API are now retried up to 5 times on rate limiting or transient server errors. Server-requested waits over 60 seconds produce an error instead.</p></li>
+<li><p>Fewer requests are made to the upstream server when using this package.</p></li>
+<li><p><code>searchDatasets</code> has gained a <code>useCache</code> argument, which defaults to <code>TRUE</code>, to reduce the load on the upstream server.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

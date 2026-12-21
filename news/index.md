@@ -8,6 +8,12 @@
   times on rate limiting or transient server errors. Server-requested
   waits over 60 seconds produce an error instead.
 
+- Fewer requests are made to the upstream server when using this
+  package.
+
+- `searchDatasets` has gained a `useCache` argument, which defaults to
+  `TRUE`, to reduce the load on the upstream server.
+
 ## CHANGES IN biomaRt VERSION 2.70.0
 
 ### NEW FEATURES
