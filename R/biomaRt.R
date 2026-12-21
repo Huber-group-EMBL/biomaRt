@@ -21,13 +21,7 @@ martCheck <- function(mart, biomart = NULL) {
     )
   }
   if (!is.null(biomart)) {
-    martcheck <- martBM(mart)
-    bmok <- FALSE
-    for (k in seq_along(biomart)) {
-      if (martcheck[1] == biomart[k]) {
-        bmok <- TRUE
-      }
-    }
+    bmok <- martBM(mart)[1] %in% biomart
     if (!bmok) {
       stop(
         "This function only works when used with the ",
@@ -36,7 +30,7 @@ martCheck <- function(mart, biomart = NULL) {
       )
     }
   }
-  if (martDataset(mart) == "") {
+  if (!nzchar(martDataset(mart))) {
     stop(
       "No dataset selected, please select a dataset first.  You can see the available datasets by using the listDatasets function see ?listDatasets for more information.  Then you should create the Mart object by using the useMart function.  See ?useMart for more information"
     )
