@@ -31,22 +31,15 @@ exportFASTA <- function(sequences, file) {
     stop("Please provide filename to write to")
   }
   if (ncol(sequences) == 2) {
-    writeLines(
-      sprintf(">%s\n%s", sequences[, 2], sequences[, 1]),
-      file,
-      sep = "\n\n"
-    )
+    fasta <- sprintf(">%s\n%s", sequences[, 2], sequences[, 1])
   } else {
-    writeLines(
-      sprintf(
-        ">chromosome_%s_start_%s_end_%s\n%s",
-        sequences[, 1],
-        sequences[, 2],
-        sequences[, 3],
-        sequences[, 4]
-      ),
-      file,
-      sep = "\n\n"
+    fasta <- sprintf(
+      ">chromosome_%s_start_%s_end_%s\n%s",
+      sequences[, 1],
+      sequences[, 2],
+      sequences[, 3],
+      sequences[, 4]
     )
   }
+  writeLines(fasta, file, sep = "\n\n")
 }
