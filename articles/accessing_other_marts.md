@@ -151,7 +151,7 @@ sessionInfo()
     ##  [1] sass_0.5.0           generics_0.1.4       stringi_1.8.9        RSQLite_3.54.1      
     ##  [5] hms_1.1.4            digest_0.6.39        magrittr_2.0.5       evaluate_1.0.5      
     ##  [9] bookdown_0.48        fastmap_1.2.0        blob_1.3.0           jsonlite_2.0.0      
-    ## [13] progress_1.2.3       AnnotationDbi_1.74.0 DBI_1.4.0            BiocManager_1.30.27 
+    ## [13] progress_1.2.3       AnnotationDbi_1.74.0 DBI_1.4.0            BiocManager_1.30.28 
     ## [17] httr_1.4.9           Biostrings_2.80.2    httr2_1.3.0          textshaping_1.1.0   
     ## [21] jquerylib_0.1.4      cli_3.6.6            rlang_1.3.0          crayon_1.5.3        
     ## [25] XVector_0.52.0       dbplyr_2.6.1         Biobase_2.72.0       bit64_4.8.6         
@@ -162,7 +162,7 @@ sessionInfo()
     ## [45] KEGGREST_1.52.2      stringr_1.6.0        IRanges_2.46.0       S4Vectors_0.50.3    
     ## [49] fs_2.1.0             bit_4.6.0            ragg_1.6.0           pkgconfig_2.0.3     
     ## [53] desc_1.4.3           pkgdown_2.2.1        pillar_1.11.1        bslib_0.12.0        
-    ## [57] glue_1.8.1           systemfonts_1.3.6    xfun_0.63            tibble_3.3.1        
+    ## [57] glue_1.8.1           systemfonts_1.3.6    xfun_0.64            tibble_3.3.1        
     ## [61] tidyselect_1.2.1     knitr_1.52           htmltools_0.5.9      rmarkdown_2.32      
     ## [65] compiler_4.6.2       prettyunits_1.2.0
 
