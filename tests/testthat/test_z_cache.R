@@ -10,6 +10,29 @@ fake_mart <- Mart(
   host = "example.com"
 )
 
+test_that("Result cache hashing is independent of network access", {
+  current_mart <- fake_mart
+  current_mart@host <- "https://www.ensembl.org:443/biomart/martservice?redirect=no"
+  current_mart@version <- "Ensembl Genes 116"
+
+  httptest2::without_internet({
+    hash <- .createHash(current_mart, attributes, filters, values) |>
+      expect_no_error()
+    expect_identical(
+      hash,
+      .createHash(current_mart, attributes, filters, values)
+    )
+  })
+
+  hash <- .createHash(current_mart, attributes, filters, values)
+  previous_release <- current_mart
+  previous_release@version <- "Ensembl Genes 115"
+  expect_false(identical(
+    hash,
+    .createHash(previous_release, attributes, filters, values)
+  ))
+})
+
 test_that("Hashing is order insensitive", {
   expect_identical(
     .createHash(fake_mart, attributes, filters, values),
