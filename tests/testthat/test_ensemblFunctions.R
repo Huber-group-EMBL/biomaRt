@@ -1,5 +1,3 @@
-library(biomaRt)
-
 ## example Mart object
 ex_mart <- Mart(
   biomart = "ensembl",

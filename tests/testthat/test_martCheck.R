@@ -1,7 +1,3 @@
-library(biomaRt)
-cache <- file.path(tempdir(), "biomart_cache_test")
-Sys.setenv(BIOMART_CACHE = cache)
-
 test_that("martCheck() catches bad input", {
   expect_error(biomaRt:::martCheck())
   expect_error(biomaRt:::martCheck("INVALID_OBJECT"))

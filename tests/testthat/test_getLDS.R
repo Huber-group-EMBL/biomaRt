@@ -1,7 +1,3 @@
-library(biomaRt)
-cache <- file.path(tempdir(), "biomart_cache_test")
-Sys.setenv(BIOMART_CACHE = cache)
-
 plants <- Mart(
   biomart = "plants_mart",
   dataset = "athaliana_eg_gene",

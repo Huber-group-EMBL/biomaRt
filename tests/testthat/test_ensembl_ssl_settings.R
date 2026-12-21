@@ -1,7 +1,3 @@
-cache <- file.path(tempdir(), "biomart_cache_test")
-Sys.setenv(BIOMART_CACHE = cache)
-bfc <- BiocFileCache::BiocFileCache(biomartCacheInfo(), ask = FALSE)
-
 test_that("We can manually set SSL settings", {
   ## empty list
   settings <- list()

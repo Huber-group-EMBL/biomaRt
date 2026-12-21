@@ -1,7 +1,3 @@
-library(biomaRt)
-cache <- file.path(tempdir(), "biomart_cache_test")
-Sys.setenv(BIOMART_CACHE = cache)
-
 ensembl <- Mart(biomart = "ensembl")
 
 example_datasets <- data.frame(

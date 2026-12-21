@@ -1,6 +1,3 @@
-cache <- file.path(tempdir(), "biomart_cache_test")
-Sys.setenv(BIOMART_CACHE = cache)
-
 ensembl <- Mart(
   biomart = "ensembl",
   dataset = "hsapiens_gene_ensembl",

@@ -1,8 +1,3 @@
-library(biomaRt)
-
-cache <- withr::local_tempfile(pattern = "biomart_cache_test")
-Sys.setenv(BIOMART_CACHE = cache)
-
 go <- c("GO:0051330", "GO:0000080", "GO:0000114", "GO:0000082")
 chrom <- c(17, 20, "Y")
 attributes <- "hgnc_symbol"
