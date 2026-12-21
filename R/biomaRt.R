@@ -688,7 +688,6 @@ bmVersion <- function(mart, verbose = FALSE) {
 ## Returns dataset name as a character assuming all checks
 ## have been passed.
 checkDataset <- function(dataset, mart, useCache = TRUE) {
-  validDatasets <- .listDatasets(mart, sort = FALSE, useCache = useCache)
   ## subsetting data.frames can produce some weird classes
   ## which aren't character(), so we coerce it here
   dataset <- as.character(dataset)
@@ -697,6 +696,7 @@ checkDataset <- function(dataset, mart, useCache = TRUE) {
     stop("Please only specify a single dataset name")
   }
 
+  validDatasets <- .listDatasets(mart, sort = FALSE, useCache = useCache)
   if (is.na(match(dataset, validDatasets$dataset))) {
     stop(
       "The given dataset: ",
