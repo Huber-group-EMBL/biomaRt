@@ -96,12 +96,45 @@ test_that("numeric values to filters work", {
   )
 })
 
-# test_that("large numbers of values are split into chunks", {
-#
-#     for(max_size in c(2, 10, 50, 100, 200, 500)) {
-#         expect_length(biomaRt:::.generateFilterXML(filters = 'start',
-#                                  values = 1:500, maxChunkSize = max_size,
-#                                  mart = ensembl),
-#                       ceiling(500 / max_size))
-#     }
-# })
+test_that("large numbers of values are split into chunks", {
+  for (max_size in c(2, 10, 50, 100, 200, 250, 300, 500, 1000, 2000)) {
+    values <- list(list(value = 1:1000))
+    chunks <- .splitValues(values, maxChunkSize = max_size)
+    chunk_values <- lapply(chunks, function(x) x$value)
+
+    expect_length(chunks, ceiling(1000 / max_size))
+    expect_true(all(lengths(chunk_values) <= max_size))
+    expect_identical(unlist(chunk_values, use.names = FALSE), 1:1000)
+  }
+
+  expect_length(
+    .generateFilterXML(
+      filters = "chromosome_name",
+      values = 1:1000,
+      maxChunkSize = 500,
+      mart = ensembl
+    ),
+    2
+  )
+})
+
+test_that("splitting handles empty and unlimited inputs", {
+  empty <- list(list(value = integer()))
+  expect_identical(.splitValues(empty, maxChunkSize = 500), empty)
+
+  values <- list(list(value = 1:1000))
+  expect_identical(.splitValues(values, maxChunkSize = Inf), values)
+})
+
+test_that("splitting preserves multiple filter combinations", {
+  values <- list(first = 1:1000, second = 1:600)
+  chunks <- .splitValues(list(values), maxChunkSize = 500)
+
+  expected <- list(
+    list(first = 1:500, second = 1:300),
+    list(first = 501:1000, second = 1:300),
+    list(first = 1:500, second = 301:600),
+    list(first = 501:1000, second = 301:600)
+  )
+  expect_identical(chunks, expected)
+})

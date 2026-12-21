@@ -53,27 +53,26 @@
     return(valuesList)
   }
   ## pick the next filter to split
-  vIdx <- min(which(vLength > maxChunkSize))
+  vIdx <- which(vLength > maxChunkSize)[1L]
+  n <- vLength[[vIdx]]
 
-  nchunks <- (vLength[vIdx] %/% maxChunkSize) + 1
-  splitIdx <- rep(1:nchunks, each = ceiling(vLength[vIdx] / nchunks))[
-    1:vLength[vIdx]
-  ]
+  ## ceiling() avoids an unnecessary chunk at exact multiples of the limit
+  nchunks <- ceiling(n / maxChunkSize)
+  splitIdx <- rep(
+    seq_len(nchunks),
+    each = ceiling(n / nchunks),
+    length.out = n
+  )
 
-  ## a new list we will populate with the chunks
-  tmpList <- list()
-  for (i in 1:nchunks) {
-    for (j in seq_along(valuesList)) {
-      listIdx <- ((i - 1) * length(valuesList)) + j
-      tmpList[[listIdx]] <- valuesList[[j]]
-      tmpList[[listIdx]][[vIdx]] <- tmpList[[listIdx]][[vIdx]][which(
-        splitIdx == i
-      )]
-    }
-  }
+  tmpList <- lapply(seq_len(nchunks), function(i) {
+    lapply(unname(valuesList), function(values) {
+      values[[vIdx]] <- values[[vIdx]][splitIdx == i]
+      values
+    })
+  })
+
   ## recursively call the function to process next filter
-  valuesList <- .splitValues(tmpList, maxChunkSize = maxChunkSize)
-  return(valuesList)
+  .splitValues(do.call(c, tmpList), maxChunkSize = maxChunkSize)
 }
 
 ## Creating the filter XML for a single chunk of values.  Returns a character
