@@ -9,4 +9,7 @@
 library(testthat)
 library(biomaRt)
 
-test_check("biomaRt")
+# The suite may contain live Ensembl server queries and is skipped on r-universe.
+if (isTRUE(as.logical(Sys.getenv("NOT_CRAN", "")))) {
+  test_check("biomaRt")
+}
