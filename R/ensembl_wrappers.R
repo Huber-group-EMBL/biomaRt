@@ -321,7 +321,7 @@ getGene <- function(id, type, mart) {
 #' @param mart object of class Mart created using the [useEnsembl()]
 #' function
 #' @param useCache If `useCache = TRUE` then biomaRt will try to store
-#' succesful query results on disk, and will load these if a query is run
+#' successful query results on disk, and will load these if a query is run
 #' again, rather than contacting the Ensembl server.
 #' @param verbose If `verbose = TRUE`` then the XML query that was send to the
 #' webservice will be displayed.

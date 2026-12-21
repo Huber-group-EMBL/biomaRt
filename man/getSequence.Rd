@@ -45,7 +45,7 @@ basepairs to the output.}
 function}
 
 \item{useCache}{If \code{useCache = TRUE} then biomaRt will try to store
-succesful query results on disk, and will load these if a query is run
+successful query results on disk, and will load these if a query is run
 again, rather than contacting the Ensembl server.}
 
 \item{verbose}{If `verbose = TRUE`` then the XML query that was send to the
