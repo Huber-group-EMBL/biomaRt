@@ -921,17 +921,6 @@ listFilters <- function(mart, what = c("name", "description")) {
   return(filters[, what])
 }
 
-#' @export
-filterOptions <- function(filter, mart) {
-  .Defunct(
-    new = "listFilterOptions",
-    msg = c(
-      "filterOptions() has been made defunct and will be removed from biomaRt.",
-      "\nPlease use listFilterOptions() instead."
-    )
-  )
-}
-
 ## filterType
 
 #' Displays the filter type

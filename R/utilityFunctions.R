@@ -442,15 +442,6 @@ searchFilterOptions <- function(mart, filter, pattern = ".*") {
   }
 }
 
-#' @export
-searchFilterValues <- function(mart, filter, pattern) {
-  .Defunct(
-    new = "listFilterOptions",
-    msg = "This function has been renamed searchFilterOptions()"
-  )
-}
-
-
 #' List or search the options available for a specified filter.
 #'
 #' Some filters have a predefined list of values that can be used to search
@@ -496,13 +487,6 @@ listFilterOptions <- function(mart, filter) {
   searchFilterOptions(mart = mart, filter = filter)
 }
 
-#' @export
-listFilterValues <- function(mart, filter) {
-  .Defunct(
-    new = "listFilterOptions",
-    msg = "This function has been renamed listFilterOptions()"
-  )
-}
 
 ## Retry rate limiting (429 and 509) and transient server errors up to 5
 ## attempts. Don't wait more than 60 seconds for a server's Retry-After header.
