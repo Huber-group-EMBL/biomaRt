@@ -567,11 +567,10 @@ bmVersion <- function(mart, verbose = FALSE) {
     if (BioMartVersion == "\n" || BioMartVersion == "") {
       bmv <- NA
       if (verbose) {
-        warning(paste(
-          "BioMart version is not available from BioMart server:",
-          request,
-          sep = "\n"
-        ))
+        warning(
+          "BioMart version is not available from BioMart server: ",
+          martHost(mart),
+        )
       }
     } else {
       bmVersionParsed <- read.table(
