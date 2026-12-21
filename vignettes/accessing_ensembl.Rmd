@@ -176,7 +176,7 @@ attributes[1:5, ]
 The `getBM()` function is the primary query function in `r BiocStyle::Biocpkg("biomaRt")`.  It has four main arguments:
 
 * `attributes`:  is a vector of attributes that one wants to retrieve (= the output of the query).
-* `filters`:  is a vector of filters that one wil use as input to the query.
+* `filters`:  is a vector of filters that one will use as input to the query.
 * `values`: a vector of values for the filters.  In case multple filters are in use, the values argument requires a list of values where each position in the list corresponds to the position of the filters in the filters argument (see examples below).
 * `mart`: is an object of class `Mart`, which is created by the `useEnsembl()` function.
 
@@ -598,4 +598,3 @@ If you are unable to modify the `r BiocStyle::Biocpkg("biomaRt")` code (for exam
 ```{r sessionInfo}
 sessionInfo()
 ```
-
