@@ -6,6 +6,7 @@ MINOR IMPROVEMENTS
  o Requests to BioMart and the Ensembl REST API are now retried up to 5 times
  on rate limiting or transient server errors. Server-requested waits over 60
  seconds produce an error instead.
+ o Fewer requests are made to the upstream server when using this package.
 
 CHANGES IN VERSION 2.70.0
 -------------------------
