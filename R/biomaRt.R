@@ -1054,6 +1054,26 @@ getBM <- function(
       "Argument 'uniqueRows' must be a logical value, so either TRUE or FALSE"
     )
   }
+  # checking the Attributes
+  invalid <- !attributes %in% listAttributes(mart, what = "name")
+  if (any(invalid)) {
+    stop(
+      "Invalid attribute(s):",
+      toString(attributes[invalid]),
+      "\nPlease use the function 'listAttributes' to get valid attribute names"
+    )
+  }
+  # checking the filters
+  if (nzchar(filters[1]) && checkFilters) {
+    invalid <- !filters %in% listFilters(mart, what = "name")
+    if (any(invalid)) {
+      stop(
+        "Invalid filters(s): ",
+        toString(filters[invalid]),
+        "\nPlease use the function 'listFilters' to get valid filter names"
+      )
+    }
+  }
 
   ## determine if we should use the results cache
   if (useCache) {
@@ -1081,16 +1101,6 @@ getBM <- function(
     '">'
   )
 
-  # checking the Attributes
-  invalid <- !attributes %in% listAttributes(mart, what = "name")
-  if (any(invalid)) {
-    stop(
-      "Invalid attribute(s):",
-      paste(attributes[invalid], collapse = ", "),
-      "\nPlease use the function 'listAttributes' to get valid attribute names"
-    )
-  }
-
   # attribute are ok lets add them to the query
   attributeXML <- paste0(
     '<Attribute name = "',
@@ -1098,18 +1108,6 @@ getBM <- function(
     '"/>',
     collapse = ""
   )
-
-  # checking the filters
-  if (filters[1] != "" && checkFilters) {
-    invalid <- !filters %in% listFilters(mart, what = "name")
-    if (any(invalid)) {
-      stop(
-        "Invalid filters(s): ",
-        paste(filters[invalid], collapse = ", "),
-        "\nPlease use the function 'listFilters' to get valid filter names"
-      )
-    }
-  }
 
   ## filterXML is a list containing filters with reduced numbers of values
   ## to meet the 500 value limit in BioMart queries
