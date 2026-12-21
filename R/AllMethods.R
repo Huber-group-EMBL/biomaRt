@@ -100,10 +100,7 @@ setMethod("martVSchema", signature("Mart"), function(obj) obj@vschema)
 setGeneric("martHTTPConfig", function(obj) standardGeneric("martHTTPConfig"))
 #' @importFrom methods setMethod signature
 setMethod("martHTTPConfig", signature("Mart"), function(obj) {
-  config <- do.call(c, obj@http_config)
-  if (is.null(config)) {
-    config <- list()
-  }
+  config <- do.call(c, obj@http_config) %||% list()
   return(config)
 })
 
