@@ -33,7 +33,6 @@ reference:
   - exportFASTA
 - title: "Network and cache utilities"
 - contents:
-  - setEnsemblSSL
   - biomartCache
 - title: "Dataset"
 - contents:

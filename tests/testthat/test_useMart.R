@@ -6,8 +6,6 @@ with_mock_dir(
   "all_200",
   {
     test_that("useMart returns a Mart object", {
-      ## Skip on linux.  SSL problems are addressed in useEnsembl()
-      # testthat::skip_on_os("linux")
       ensembl <- useMart(
         biomart = "ENSEMBL_MART_ENSEMBL",
         dataset = "hsapiens_gene_ensembl"

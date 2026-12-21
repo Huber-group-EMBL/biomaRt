@@ -2,8 +2,6 @@ cache <- file.path(tempdir(), "biomart_cache_test")
 Sys.setenv(BIOMART_CACHE = cache)
 bfc <- BiocFileCache::BiocFileCache(biomartCacheInfo(), ask = FALSE)
 
-http_config <- do.call(c, biomaRt:::.getEnsemblSSL())
-
 ensembl <- Mart(
   biomart = "ensembl",
   dataset = "hsapiens_gene_ensembl",
@@ -170,7 +168,7 @@ test_that("TSV and HTML result tables match", {
   )
 
   expect_silent(
-    res_html <- .fetchHTMLresults(host, query, http_config = http_config)
+    res_html <- .fetchHTMLresults(host, query)
   )
 
   expect_identical(
