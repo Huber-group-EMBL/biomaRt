@@ -569,6 +569,7 @@ bmVersion <- function(mart, verbose = FALSE) {
         warning(
           "BioMart version is not available from BioMart server: ",
           martHost(mart),
+          call. = FALSE
         )
       }
     } else {
