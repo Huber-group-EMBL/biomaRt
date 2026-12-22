@@ -23,10 +23,21 @@ test_that("Error handling works", {
 })
 
 test_that("return type is correct", {
-  skip_if_offline("protists.ensembl.org")
-  skip_if_offline("fungi.ensembl.org")
-  skip_if_offline("metazoa.ensembl.org")
-  skip_if_offline("plants.ensembl.org")
+  testthat::local_mocked_bindings(
+    listEnsemblGenomes = function(...) {
+      data.frame(
+        biomart = "protists_mart",
+        host = "protists.ensembl.org"
+      )
+    },
+    .useMart = function(...) {
+      Mart(
+        biomart = "protists_mart",
+        dataset = "bnatans_eg_gene",
+        host = "https://protists.ensembl.org/biomart/martservice"
+      )
+    }
+  )
 
   expect_s4_class(useEnsemblGenomes("protists_mart", "bnatans_eg_gene"), "Mart")
 })

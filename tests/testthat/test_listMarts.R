@@ -15,5 +15,11 @@ with_mock_dir(
 )
 
 test_that("Error when old URL is used", {
-  expect_error(listMarts(host = "www.biomart.org"))
+  testthat::local_mocked_bindings(
+    bmRequest = function(...) "not a BioMart registry"
+  )
+  expect_error(
+    listMarts(host = "www.biomart.org", useCache = FALSE),
+    regexp = "Unexpected format to the list of available marts"
+  )
 })

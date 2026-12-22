@@ -50,7 +50,11 @@ test_that("getBM returns sensible things", {
     "Gene stable ID\tChromosome/scaffold name\nENSG01\t13\nENSG02\t15\nENSG03\t17\n"
   )
   expect_s3_class(
-    getBM(mart = ensembl, attributes = c("ensembl_gene_id", "chromosome_name")),
+    getBM(
+      mart = ensembl,
+      attributes = c("ensembl_gene_id", "chromosome_name"),
+      useCache = FALSE
+    ),
     "data.frame"
   )
 
@@ -59,7 +63,8 @@ test_that("getBM returns sensible things", {
       mart = ensembl,
       attributes = c("ensembl_gene_id", "chromosome_name"),
       filters = list(chromosome_name = c(1)),
-      values = "1"
+      values = "1",
+      useCache = FALSE
     ),
     "Argument 'values' should not be used when argument 'filters' is a list and will be ignored"
   )
@@ -67,41 +72,33 @@ test_that("getBM returns sensible things", {
 
 test_that("getBM doesn't convert T/F alleles into TRUE/FALSE", {
   skip_if_not_installed("mockery")
-  skip_if_offline("www.ensembl.org")
 
   # Example from https://github.com/Huber-group-EMBL/biomaRt/issues/12
+  snp_ensembl <- Mart(
+    biomart = "ENSEMBL_MART_SNP",
+    dataset = "hsapiens_snp",
+    host = "https://example.com/biomart/martservice",
+    attributes = data.frame(
+      name = c("refsnp_id", "minor_allele"),
+      description = c("Variant name", "Minor allele (ALL)")
+    ),
+    filters = data.frame(
+      name = c("chr_name", "start", "end"),
+      type = c("text", "text", "text")
+    )
+  )
   mockery::stub(
     getBM,
     ".submitQueryXML",
     "Variant name\tMinor allele (ALL)\nrs1528723\tT\n"
-  )
-  testthat::local_mocked_bindings(
-    .listMarts = function(...) {
-      data.frame(
-        biomart = c(
-          "ENSEMBL_MART_ENSEMBL",
-          "ENSEMBL_MART_SNP",
-          "ENSEMBL_MART_FUNCGEN"
-        ),
-        version = c(
-          "Ensembl Genes 116",
-          "Ensembl Variation 116",
-          "Ensembl Regulation 116"
-        )
-      )
-    }
-  )
-  snp_ensembl <- useEnsembl(
-    biomart = "snp",
-    dataset = "hsapiens_snp",
-    GRCh = 37
   )
   expect_snapshot(
     getBM(
       attributes = c("refsnp_id", "minor_allele"),
       filters = c("chr_name", "start", "end"),
       values = list(8, 35127386, 35127386),
-      mart = snp_ensembl
+      mart = snp_ensembl,
+      useCache = FALSE
     )
   )
 })

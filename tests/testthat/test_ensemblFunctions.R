@@ -24,10 +24,21 @@ test_that("useEnsembl() error handling is OK", {
 
 test_that("useEnsembl(host = ) is not necessary for ensembl.org", {
   # Bug report #72.
+  testthat::local_mocked_bindings(
+    .listMarts = function(host, ...) {
+      expect_identical(host, "https://jun2026.archive.ensembl.org")
+      data.frame(biomart = "ENSEMBL_MART_ENSEMBL")
+    }
+  )
+
   expect_no_error(
     ensembl_mart <- useEnsembl("ensembl")
   )
   expect_s4_class(ensembl_mart, "Mart")
+  expect_identical(
+    martHost(ensembl_mart),
+    "https://jun2026.archive.ensembl.org:443/biomart/martservice?redirect=no"
+  )
 })
 
 test_that("Ensembl URLs are constructed correctly", {
@@ -46,18 +57,19 @@ test_that("Ensembl URLs are constructed correctly", {
     )
 
   ## version ##
+  archives <- data.frame(
+    version = "100",
+    url = "https://apr2020.archive.ensembl.org"
+  )
+  testthat::local_mocked_bindings(
+    listEnsemblArchives = function(...) archives
+  )
   expect_silent(.constructEnsemblURL(version = "100")) |>
     expect_equal("https://apr2020.archive.ensembl.org")
 
-  testthat::with_mocked_bindings(
-    # force fetch=TRUE to act as fetch=FALSE to avoid live requests
-    listEnsemblArchives = function(...) {
-      return(ensembl_versions)
-    },
-    expect_error(
-      .constructEnsemblURL(version = "00"),
-      regexp = "Specified Ensembl version is not available"
-    )
+  expect_error(
+    .constructEnsemblURL(version = "00"),
+    regexp = "Specified Ensembl version is not available"
   )
 
   ## combinations ##
