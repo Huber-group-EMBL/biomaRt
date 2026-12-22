@@ -7,7 +7,7 @@
 \usage{
 listDatasets(mart, verbose = FALSE, useCache = TRUE)
 
-searchDatasets(mart, pattern = ".*")
+searchDatasets(mart, pattern = ".*", useCache = TRUE)
 }
 \arguments{
 \item{mart}{object of class Mart created with the useMart function}
