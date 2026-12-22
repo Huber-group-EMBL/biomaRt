@@ -19,7 +19,7 @@ test_that("Hashing is order insensitive", {
 
 
 test_that("Environment variable for cache location is used", {
-  expect_message(biomartCacheInfo(), regexp = "biomart_cache_test")
+  expect_message(biomartCacheInfo(), regexp = "biomart-test-cache")
 })
 
 ## create an example hash and dataframe to test code with
