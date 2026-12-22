@@ -7,7 +7,7 @@ Lists or search the datasets available in the selected BioMart database
 ``` r
 listDatasets(mart, verbose = FALSE, useCache = TRUE)
 
-searchDatasets(mart, pattern = ".*")
+searchDatasets(mart, pattern = ".*", useCache = TRUE)
 ```
 
 ## Arguments
