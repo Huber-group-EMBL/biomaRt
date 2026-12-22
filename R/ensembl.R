@@ -469,10 +469,16 @@ useEnsembl <- function(
     ""
   )
 
+  if (length(marts$version[mindex]) != 0 && !is.na(marts$version[mindex])) {
+    version <- as.character(marts$version[mindex])
+  } else {
+    version <- ""
+  }
+
   mart <- Mart(
     biomart = biomart,
     vschema = "default",
-    version = as.character(marts$version[mindex]),
+    version = version,
     host = paste0(host, ":", port, "/biomart/martservice", redirect),
     http_config = http_config
   )

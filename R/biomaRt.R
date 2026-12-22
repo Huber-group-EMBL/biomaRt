@@ -412,10 +412,16 @@ useMart <- function(
     http_config <- list()
   }
 
+  if (length(marts$version[mindex]) != 0 && !is.na(marts$version[mindex])) {
+    version <- as.character(marts$version[mindex])
+  } else {
+    version <- ""
+  }
+
   mart <- Mart(
     biomart = biomart,
     vschema = marts$vschema[mindex],
-    version = as.character(marts$version[mindex]),
+    version = version,
     host = paste0(host, ":", port, marts$path[mindex], redirect),
     http_config = http_config
   )
