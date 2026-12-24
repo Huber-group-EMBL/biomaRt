@@ -139,10 +139,6 @@ listMarts <- function(
     port <- .guess_port(host)
   }
 
-  if (grepl("^https://.*ensembl.org", host) && missing(http_config)) {
-    http_config <- .getEnsemblSSL()
-  }
-
   .listMarts(
     mart = mart,
     host = host,

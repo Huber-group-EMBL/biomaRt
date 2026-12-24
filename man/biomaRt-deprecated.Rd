@@ -2,10 +2,14 @@
 % Please edit documentation in R/biomaRt-package.R
 \name{biomaRt-deprecated}
 \alias{biomaRt-deprecated}
+\alias{setEnsemblSSL}
 \alias{filterOptions}
 \alias{searchFilterValues}
 \alias{listFilterValues}
 \title{Deprecated and defunct functions in package \pkg{biomaRt}}
+\usage{
+setEnsemblSSL(...)
+}
 \description{
 These functions have been removed from biomaRt and replaced with
 alternatives.
@@ -17,5 +21,6 @@ indicated below:
 \item filterOptions: \code{\link[=listFilterOptions]{listFilterOptions()}}
 \item listFilterValues: \code{\link[=listFilterOptions]{listFilterOptions()}}
 \item searchFilterValues: \code{\link[=searchFilterOptions]{searchFilterOptions()}}
+\item setEnsemblSSL
 }
 }

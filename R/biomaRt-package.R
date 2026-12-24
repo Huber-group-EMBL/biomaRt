@@ -3,17 +3,22 @@
 #' These functions have been removed from biomaRt and replaced with
 #' alternatives.
 #'
-#'
 #' The following functions are defunct and no longer work; use the replacement
 #' indicated below:
 #'
 #' * filterOptions: [listFilterOptions()]
 #' * listFilterValues: [listFilterOptions()]
 #' * searchFilterValues: [searchFilterOptions()]
+#' * setEnsemblSSL
 #'
 #' @name biomaRt-deprecated
-#' @aliases filterOptions searchFilterValues listFilterValues
-NULL
+#' @aliases filterOptions searchFilterValues listFilterValues setEnsemblSSL
+#' @export
+setEnsemblSSL <- function(...) {
+  .Defunct(
+    msg = "setEnsemblSSL() has been removed from biomaRt and no longer has any effect."
+  )
+}
 
 #' @keywords internal
 "_PACKAGE"

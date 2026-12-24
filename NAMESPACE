@@ -78,7 +78,6 @@ importFrom(stringr,
 importFrom(utils,
   edit,
   head,
-  modifyList,
   read.table,
   tail
 )
